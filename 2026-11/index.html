@@ -187,6 +187,12 @@ footer .label{color:var(--band-ink-2)}
 .partbar{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;background:color-mix(in srgb,var(--gold) 18%,transparent);border:1px solid var(--gold);border-radius:6px;padding:10px 14px;font-family:var(--f-ui);font-size:13.5px;color:var(--band-ink)}
 .partbar b{color:var(--gold);font-size:15px}.partbar.gone{display:none}
 .map.m4{grid-template-columns:repeat(4,minmax(0,1fr))}@media (max-width:980px){.map.m4{grid-template-columns:repeat(2,minmax(0,1fr))}}
+.nl{margin-top:34px;padding-top:26px;border-top:1px solid var(--rule)}
+.nlh{font-family:var(--f-display);font-weight:400;font-size:26px;margin:0 0 6px;display:flex;flex-wrap:wrap;align-items:baseline;gap:10px}
+.nlh small{font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3)}
+.nlread{color:var(--ink-2);max-width:72ch;margin:0 0 16px}
+#nlTiles{margin-bottom:18px}
+#nlTable td{white-space:nowrap}#nlTable td:first-child{white-space:normal}
 .kpis.k2{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi .v.dn{color:var(--bad)}
 /* Act IV: room to breathe (Rion 11-16) */
 .body.airy{padding-block:48px 72px}.body.airy .wrap{gap:36px}.body.airy .row{gap:28px}
@@ -264,6 +270,19 @@ footer .label{color:var(--band-ink-2)}
   <div class="row">
     <figure class="c12 rv"><h3>Ad cost per program sign-up<small>Google + Meta spend ÷ program sign-ups, USD</small></h3><div class="cv s"><canvas id="cCpa"></canvas></div>
       <figcaption>Break-even ceiling for a gateway guest ≈ $258–380. <b>Note:</b> Meta can't yet see bookings, so sign-ups that came through Meta ads aren't credited to them; the true cost per sign-up is likely lower. <span id="cpaNote"></span></figcaption></figure>
+  </div>
+  <div class="nl" id="nlSec">
+    <h3 class="nlh">Newsletters<small>Flodesk · <span id="nlThru">through —</span></small></h3>
+    <p class="nlread" id="nlRead">Newsletter numbers load from the Flodesk stats.</p>
+    <div class="kpis" id="nlTiles"></div>
+    <div class="row">
+      <div class="c12 tw rv"><table><thead><tr><th>November newsletter</th><th class="r">Sent</th><th class="r">Recipients</th><th class="r">Opens</th><th class="r">Open rate</th><th class="r">Clicks</th><th class="r">Click rate</th></tr></thead><tbody id="nlTable"><tr><td colspan="7" style="color:var(--ink-3)">—</td></tr></tbody></table></div>
+      </div>
+    <div class="row">
+      <figure class="c12 rv"><h3>Open and click rate, every month<small>Average of each newsletter's rates · Feb–Nov 2026</small></h3><div class="cv s"><canvas id="cNl"></canvas></div>
+        <div class="legend"><span><i style="background:var(--s2)"></i>Click rate (bars, left)</span><span><i style="background:var(--s1)"></i>Open rate (line, right)</span></div>
+        <figcaption>Flodesk Analytics, performance by email. Monthly rate = average of Flodesk's per-email rates for that month's sends; test sends under 100 recipients are left out. No newsletter went out in March, May, June or July. <span id="nlCap"></span></figcaption></figure>
+    </div>
   </div>
 </div></div>
 
@@ -510,6 +529,46 @@ function applyDaily(o){if(!o||!o.days||!o.days.length)return;
 }
 
 /* ---- feed ---- */
+/* ---- newsletters (12-01): Flodesk via the cockpit feed (f.newsletter); missing values show "—" ---- */
+let NL=null;const FULLM=['January','February','March','April','May','June','July','August','September','October','November','December'];
+const pc1=v=>v==null?'—':(+v).toFixed(1)+'%';
+mk.cNl=()=>{if(!NL)return null;const o=base();const L=[];for(let y=2026,m=2;;){const k=y+'-'+String(m).padStart(2,'0');if(k>PAGE)break;L.push(k);if(++m>12){m=1;y++}}
+  const mo=NL.months||{},cl=L.map(k=>mo[k]?mo[k].clickPct:null),op=L.map(k=>mo[k]?mo[k].openPct:null),c=css('--s2'),c1=css('--s1');
+  o.scales={x:{grid:{display:false},border:{color:css('--rule')},ticks:{color:css('--ink-3'),maxRotation:0,autoSkip:true}},
+    y:{position:'left',beginAtZero:true,grid:{color:css('--rule')},border:{display:false},ticks:{color:css('--ink-3'),callback:v=>v+'%'},title:{display:false}},
+    y2:{position:'right',beginAtZero:true,suggestedMax:40,grid:{display:false},border:{display:false},ticks:{color:css('--ink-3'),callback:v=>v+'%'}}};
+  o.plugins.tooltip.callbacks.title=it=>ym(L[it[0].dataIndex]);
+  o.plugins.tooltip.callbacks.label=i=>{const m=mo[L[i.dataIndex]];if(!m)return i.datasetIndex===0?' No newsletter sent':null;return i.datasetIndex===0?' Click rate '+pc1(m.clickPct):' Open rate '+pc1(m.openPct)};
+  o.plugins.tooltip.callbacks.footer=it=>{const m=mo[L[it[0].dataIndex]];return m?m.sends+' newsletter'+(m.sends>1?'s':''):''};
+  return {type:'bar',data:{labels:L.map(ym),datasets:[bar(L.map(k=>k===PAGE?c:c+'99'),cl,{yAxisID:'y',maxBarThickness:34}),
+    {type:'line',data:op,yAxisID:'y2',borderColor:c1,backgroundColor:c1,borderWidth:2,pointRadius:L.map(k=>k===PAGE?5:3.5),pointBackgroundColor:c1,spanGaps:false,tension:.25}]},options:o}};
+function applyNewsletter(nl){
+  if(!nl||!nl.months){setT('nlRead','Newsletter numbers aren\'t in the feed yet: every value below shows "—" until the cockpit has the Flodesk stats.');tilesNl({},{},{},null);return}
+  NL=nl;const mo=nl.months,D=mo[PAGE]||null,prev=Object.keys(mo).filter(k=>k<PAGE).sort().pop(),P=prev?mo[prev]:null;
+  const d=s=>s?new Date(s+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'—';
+  setT('nlThru','through '+(nl.collectedAt?d(nl.collectedAt.slice(0,10)):'—'));
+  if(D&&D.openPct!=null&&D.clickPct!=null){const un=nl.unengaged&&nl.unengaged.pct!=null?nl.unengaged.pct:null;
+    setT('nlRead','November\'s '+D.sends+' newsletter'+(D.sends>1?'s':'')+' averaged '+pc1(D.openPct)+' opens and '+pc1(D.clickPct)+' clicks'+(P&&P.clickPct!=null?(D.clickPct>P.clickPct?', up from ':D.clickPct<P.clickPct?', down from ':', level with ')+pc1(P.clickPct)+' clicks in '+FULLM[+prev.slice(5,7)-1]:'')+'.'
+      +(un!=null?' '+pc1(un)+' of the list is unengaged, which drags every average down: the engaged interest segments (Silent Retreat, Ceremony, Breathwork, Health and others) open at 44–57% (Flodesk, Dec 1).':''))}
+  else setT('nlRead','No November newsletter numbers in the Flodesk stats yet ("—" below).');
+  tilesNl(D,P,nl,prev);
+  const tb=document.getElementById('nlTable');
+  if(D&&D.emails&&D.emails.length){tb.innerHTML='';D.emails.forEach(e=>{const tr=document.createElement('tr');const cells=[e.name,d(e.sent),e.recipients!=null?fmt(e.recipients):'—',e.opens!=null?fmt(e.opens):'—',pc1(e.openPct),e.clicks!=null?fmt(e.clicks):'—',pc1(e.clickPct)];
+    cells.forEach((v,i)=>{const td=document.createElement('td');if(i)td.className='r';td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)})}
+  else tb.innerHTML='<tr><td colspan="7" style="color:var(--ink-3)">— no November sends in the Flodesk stats yet</td></tr>';
+  if(nl.list&&nl.list.lifetimeOpenPct!=null)setT('nlCap','List lifetime averages: '+pc1(nl.list.lifetimeOpenPct)+' open, '+pc1(nl.list.lifetimeClickPct)+' click.');
+  build('cNl')}
+function tilesNl(D,P,nl,prev){const el=document.getElementById('nlTiles');if(!el)return;el.innerHTML='';const L=(nl&&nl.list)||{},U=(nl&&nl.unengaged)||{};
+  const dd=s=>s?new Date(s+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'}):'—';
+  const vs=(a,b)=>b!=null&&prev?' ('+M[+prev.slice(5,7)-1]+' '+pc1(b)+')':'';
+  const t=(v,d,cls)=>{const k=document.createElement('div');k.className='kpi';const a=document.createElement('span');a.className='v num'+(cls?' '+cls:'');a.textContent=v;const b=document.createElement('span');b.className='d';b.textContent=d;k.append(a,b);el.appendChild(k)};
+  t(D&&D.sends!=null?String(D.sends):'—','newsletters sent in November');
+  t(D?pc1(D.openPct):'—','average open rate, November'+(D&&P?vs(D.openPct,P.openPct):''));
+  t(D?pc1(D.clickPct):'—','average click rate, November'+(D&&P?vs(D.clickPct,P.clickPct):''),D&&P&&D.clickPct>P.clickPct?'up':'');
+  t(L.active!=null?fmt(L.active):'—','active subscribers, '+dd(L.asOf));
+  t(L.new30!=null?'+'+fmt(L.new30):'—','new subscribers, last 30 days');
+  t(L.unsubs30!=null?fmt(L.unsubs30):'—','unsubscribes, last 30 days');
+  t(U.pct!=null?pc1(U.pct):'—','of the list unengaged'+(U.subscribers!=null?' ('+fmt(U.subscribers)+' subscribers)':''),'dn')}
 function applyFeed(f){
   const mo=f.months||{},D=mo[PAGE];if(!D)return;const P=mo['2026-10']||{};
   const yms=Object.keys(mo).filter(y=>y<=PAGE).sort();
@@ -541,7 +600,7 @@ function onScroll(){const h=document.documentElement;prog.style.width=(h.scrollT
 window.addEventListener('scroll',()=>{if(!ticking){ticking=true;requestAnimationFrame(onScroll)}},{passive:true});onScroll();
 
 buildAll();
-fetch(FEED,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(f=>{if(f){applyFeed(f);applyDaily(f.gaLive)}}).catch(()=>{});
+fetch(FEED,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(f=>{if(f){applyFeed(f);applyDaily(f.gaLive);applyNewsletter(f.newsletter)}else applyNewsletter(null)}).catch(()=>applyNewsletter(null));
 const rd=()=>{clearTimeout(rd.t);rd.t=setTimeout(buildAll,60)};
 const mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',rd);
 })();
