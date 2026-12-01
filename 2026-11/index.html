@@ -328,7 +328,7 @@ footer .label{color:var(--band-ink-2)}
   <figure class="rv"><h3>Where to push: programs vs last season<small>Sign-ups at Nov 27 vs the same date in 2025</small></h3>
     <div class="legend"><span><i style="background:var(--s1)"></i>Now (2026-27)</span><span><i style="background:var(--base)"></i>Same date last season</span><span><i style="background:var(--gold)"></i>Started: final count</span><span><i style="background:color-mix(in srgb,var(--gold) 35%,transparent)"></i>Last season's final</span></div>
     <div class="cv xl"><canvas id="cYoY"></canvas></div>
-    <figcaption>Retreat Guru weekly registration report. Once a program starts, its count is final and is compared with last season's final. November Breathwork: final 7, confirmed by PachaMama. Transformation Cycle started Nov 25 with no sign-ups in Retreat Guru.</figcaption></figure>
+    <figcaption>Retreat Guru weekly registration report. Once a program starts, its count is final and is compared with last season's final. November Breathwork: final 7 and November Tipi Ceremony: final 42 (vs 33 last season), both confirmed. Transformation Cycle started Nov 25 with no sign-ups in Retreat Guru.</figcaption></figure>
   <div class="row">
     <figure class="c6 rv"><h3>Turn pending into paid<small>540 open booking records, Nov 27</small></h3>
       <div class="prop" id="propStatus" role="img" aria-label="Booking status, Nov 13"></div><div class="legend" id="propLegend"></div>
@@ -364,9 +364,9 @@ const WEEKLY={
   people:[['Oct 2',58,30],['Oct 9',65,30],['Oct 16',76,34],['Oct 23',94,36],['Oct 30',108,44],['Nov 6',109,47],['Nov 13',125,49],['Nov 20',136,52],['Nov 27',152,56]],   // [week, visitors, volunteers]; Oct weeks restated with the 11-13 rule (visitors = total − volunteers); Nov 20 recounted from the RG feed
   status:[['Paid',203,'--s3'],['Pending',151,'--s1'],['Pay on arrival',70,'--gold'],['Reserved',57,'--s2'],['Checked in',39,'--sage'],['Checked out',20,'--base']],
   yoy:[ // [program, now, same date last season, last season final, started?]
-   ['Early Nov Body Cleanse',9,12,12,1],['Nov Breathwork Training',7,16,16,1],['Transformation Cycle',0,7,7,1],['Late Nov Body Cleanse',4,8,9,0],
-   ['Dec Wisdom of Breath',1,2,5,0],['Dec Medicine of Mantra',3,3,8,0],['Dec Silent + Vipassana + Who Is In',28,19,61,0],
-   ['Dec Family Constellation',6,9,21,0],['Jan Body Cleanse',7,13,30,0],['Jan 5 Days to Live and Die',3,2,19,0],['Jan Restorative YTT',3,0,5,0],
+   ['Early Nov Body Cleanse',9,12,12,1],['Nov Breathwork Training',7,16,16,1],['Nov Tipi Ceremony',42,0,33,1],['Transformation Cycle',0,7,7,1],['Late Nov Body Cleanse',4,8,9,0],
+   ['Dec Silent + Vipassana + Who Is In',28,19,61,0],
+   ['Jan Body Cleanse',7,13,30,0],['Jan 5 Days to Live and Die',3,2,19,0],['Jan Restorative YTT',3,0,5,0],
    ['Red Temple L1',4,1,20,0],['Feb Silence-Music-Prayer',1,2,20,0],['Feb Silent Retreat',6,2,34,0],['Volunteer Exchange',56,51,103,0]],
   funnel:[['Volunteer applications (season)',217,''],['Booked as volunteers',56,'real']],
   router:{tiles:[['77/77','morning intake matched to Retreat Guru','up'],['12/12','Zaps switched on (9 core + 3 arrival/deposit)','up'],['0','Zap errors Nov 20–27','up'],['8','paid guests still missing their post-program email','bad']],
