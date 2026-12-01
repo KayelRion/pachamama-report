@@ -232,15 +232,10 @@ footer .label{color:var(--band-ink-2)}
 <section class="act" id="act1"><div class="wrap"><span class="big" aria-hidden="true">I</span>
   <div class="label">Act I · <span class="thru">Nov 1–14</span></div>
   <h2>How November <em>landed</em></h2>
-  <p id="act1Intro">The full month, set against what the Nov 14 mid-month refresh projected.</p>
+  <p id="act1Intro">The full month, Nov 1–30.</p>
 </div></section>
 <div class="body"><div class="wrap">
   <div class="kpis" id="tiles"></div>
-  <div class="row" id="landRow">
-    <figure class="c7 rv"><h3 id="landTitle">Projected on Nov 14 vs actual<small>Full November against the mid-month projection (Nov 1–14 pace × 30 days)</small></h3><div class="cv"><canvas id="cLand"></canvas></div>
-      <figcaption>Bars: how far the full month landed above (green) or below (red) the projection made from the first 14 days. Website users is a daily average, so its "projection" is simply the Nov 1–14 average.</figcaption></figure>
-    <div class="c5 tw rv land"><table><thead><tr><th>November</th><th class="r">Projected</th><th class="r">Actual</th><th class="r">vs projection</th></tr></thead><tbody id="landTable"></tbody></table></div>
-  </div>
   <div class="row">
     <figure class="c12 rv" id="usersDaily"><h3>Website users, every day since Aug 1<small id="udSrc">GA4 · total users by day · live from the Command Center</small></h3>
       <div class="odk"><div><b id="udLast">–</b><span id="udLastL">latest day</span></div><div><b id="ud7">–</b><span>7-day average</span></div><div><b id="udVs">–</b><span>vs. summer baseline (~150/day)</span></div></div>
@@ -430,11 +425,6 @@ mk.cWeekly=()=>{const o=base();const p=WEEKLY.people;
     bar(css('--s2'),p.map(r=>r[1]),{label:'Visitors',borderRadius:0,borderColor:surf,borderWidth:{top:2}}),
     bar(css('--s3'),p.map(r=>r[2]),{label:'Volunteers'})]},options:o}};
 
-let LAND=null;
-mk.cLand=()=>{if(!LAND||!LAND.length)return null;const o=base();o.indexAxis='y';o.interaction={mode:'index',intersect:false,axis:'y'};
-  o.scales={x:{grid:{color:css('--rule')},border:{display:false},ticks:{color:css('--ink-3'),callback:v=>(v>0?'+':'')+v+'%'}},y:{grid:{display:false},ticks:{color:css('--ink-2'),autoSkip:false}}};
-  o.plugins.tooltip.callbacks.label=i=>{const r=LAND[i.dataIndex];return ' Projected ~'+r.f(r.p)+' · actual '+r.f(r.a)};
-  return {type:'bar',data:{labels:LAND.map(r=>r.n),datasets:[{data:LAND.map(r=>r.d),backgroundColor:LAND.map(r=>r.d>=0?css('--s3'):css('--s1')),borderRadius:4,barPercentage:.7,minBarLength:3}]},options:o}};
 let CPA=null;
 mk.cCpa=()=>{const o=base();o.scales.y.ticks.callback=v=>'$'+v;o.plugins.tooltip.callbacks.label=i=>' $'+i.raw+' per sign-up';const l=CPA_HIST.l.slice(),v=CPA_HIST.v.slice();if(CPA){l.push(rng());v.push(CPA)}
   const c=css('--s1');return {type:'bar',data:{labels:l,datasets:[bar(l.map((_,i)=>i===l.length-1&&CPA?c:c+'99'),v)]},options:o}};
@@ -526,19 +516,12 @@ function applyFeed(f){
   if(f.publishedAt){const pub=new Date(new Date(f.publishedAt).getTime()-6*36e5);const t=new Date(Date.UTC(pub.getUTCFullYear(),pub.getUTCMonth(),pub.getUTCDate()-1));
     const tym=t.toISOString().slice(0,7);DAYS=dim(PAGE);ELAPSED=tym===PAGE?t.getUTCDate():tym>PAGE?DAYS:DAYS;THRU=t;
     setT('repUpdated','Updated '+new Date(f.publishedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}))}
-  if(partial()){document.getElementById('partBar').classList.remove('gone');document.getElementById('landRow').hidden=true;document.querySelectorAll('.thru').forEach(e=>e.textContent=rng());setT('partRange',rng()+' only');
+  if(partial()){document.getElementById('partBar').classList.remove('gone');document.querySelectorAll('.thru').forEach(e=>e.textContent=rng());setT('partRange',rng()+' only');
     setT('partNote','This is a mid-month refresh: every number covers '+rng()+' ('+ELAPSED+' of '+DAYS+' days), not the full month. Faded bar ends are the month-end projection at the current daily pace. The full November page follows the month-end refresh.')}
   else{document.querySelectorAll('.thru').forEach(e=>e.textContent='November');document.body.classList.add('full');document.getElementById('partBar').classList.add('gone')}
   const put=(s,key,from)=>yms.forEach(y=>{if((!from||y>=from)&&mo[y][key]!=null){s.l.push(y);s.v.push(mo[y][key])}});
   put(S.ig,'igViews','2025-08');put(S.fol,'igFollows');put(S.msg,'conversations');put(S.vol,'volunteerApps');put(S.inq,'inquiries');put(S.book,'bookings','2026-10');
-  if(!partial()){setT('act1Intro','The full month, Nov 1–30, set against what the Nov 14 mid-month refresh projected at that pace.');
-    const L=[['Volunteer applications','volunteerApps'],['Program sign-ups','programRegs'],['New Instagram follows','igFollows'],['Bookings made','bookings'],['Brand search clicks','brandClicks'],['Inquiries','inquiries'],['Website users / day','usersPerDay'],['Instagram views','igViews'],['Conversations started','conversations'],['Google Ads spend','gSpend','$'],['Meta spend','mSpend','$']];
-    LAND=[];const tb=document.getElementById('landTable');tb.innerHTML='';
-    L.forEach(([n,k,u])=>{const a=D[k],pj=midProj(k),f=v=>(u||'')+fmt(v);const tr=document.createElement('tr');
-      if(a==null){tr.innerHTML='<td>'+n+'</td><td class="r">~'+f(pj)+'</td><td class="r" colspan="2" style="color:var(--ink-3)">full month pending</td>';tb.appendChild(tr);return}
-      const d=Math.round((a/pj-1)*100);LAND.push({n,a,p:pj,d,f});
-      tr.innerHTML='<td>'+n+'</td><td class="r">~'+f(pj)+'</td><td class="r"><b>'+f(a)+'</b></td><td class="r '+(d>2?'up':d<-2?'dn':'eq')+'">'+(d>0?'+':d<0?'−':'±')+Math.abs(d)+'%</td>';tb.appendChild(tr)});
-    LAND.sort((x,y)=>y.d-x.d);
+  if(!partial()){
     if(D.igViews==null)setT('igPending','November\'s full-month views are still being pulled from Meta Business Suite; the mid-month count was 274K for Nov 1–14.');
     if(D.conversations==null)setT('msgPending','November\'s full-month count is still being pulled (159 in Nov 1–14).');
     if(D.volunteerApps!=null)setT('volNov',fmt(D.volunteerApps));
