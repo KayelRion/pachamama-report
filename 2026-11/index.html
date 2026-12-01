@@ -199,6 +199,13 @@ footer .label{color:var(--band-ink-2)}
 .nx .i{font-family:var(--f-display);font-size:30px;line-height:1;color:var(--gold);font-weight:600}
 .nx b{font-family:var(--f-ui);font-size:15px;color:var(--ink);display:block;line-height:1.35}
 .nx p{font-family:var(--f-ui);font-size:13.5px;color:var(--ink-2);margin:6px 0 10px;line-height:1.45}
+.pjv{display:none}.full .pj{display:none}.full .pjv{display:inline}
+.land td.r b{font-weight:600}.land .up{color:var(--good)}.land .dn{color:var(--bad)}.land .eq{color:var(--ink-2)}
+.rate-was{position:absolute;left:calc((var(--v) - var(--lo)) / (var(--hi) - var(--lo)) * 100%);bottom:0;top:70px;width:0;border-left:2px dashed var(--base)}
+.rate-was b{position:absolute;top:0;right:8px;font-family:var(--f-display);font-size:26px;line-height:1;color:var(--ink-3);white-space:nowrap}
+.rate-was span{position:absolute;top:28px;right:8px;font-family:var(--f-ui);font-size:11.5px;color:var(--ink-3);white-space:nowrap}
+.rate-move{position:absolute;bottom:40px;height:2px;background:var(--s1);left:calc((var(--a) - var(--lo)) / (var(--hi) - var(--lo)) * 100%);width:calc((var(--b) - var(--a)) / (var(--hi) - var(--lo)) * 100%)}
+.rate-move::after{content:"";position:absolute;right:-1px;top:-5px;border:6px solid transparent;border-left:9px solid var(--s1);border-right:0}
 .nx .own{display:inline-block;font-family:var(--f-ui);font-size:11.5px;font-weight:600;color:var(--ink-2);background:var(--sand);padding:3px 10px;border-radius:999px}
 </style>
 </head><body>
@@ -207,28 +214,33 @@ footer .label{color:var(--band-ink-2)}
     <nav class="months" aria-label="Report months"><a href="/2026-10/">October 2026</a><a href="/2026-11/" class="on" aria-current="page">November 2026</a></nav>
     <div class="label">PachaMama Eco Village · Marketing &amp; Sales · November 2026</div>
     <h1>Marketing Report <em>November 2026</em></h1>
-    <div class="sub"><span>Prepared by Kayel Rion</span><span id="repUpdated">Mid-month refresh</span></div>
-    <div class="partbar" id="partBar"><b id="partRange">Nov 1–14 only</b><span id="partNote">This is a mid-month refresh: every number covers November so far, not the full month. Faded bar ends are the month-end projection at the current daily pace.</span></div>
+    <div class="sub"><span>Prepared by Kayel Rion</span><span id="repUpdated">Month-end refresh</span></div>
+    <div class="partbar gone" id="partBar"><b id="partRange">Nov 1–14 only</b><span id="partNote">This is a mid-month refresh: every number covers November so far, not the full month. Faded bar ends are the month-end projection at the current daily pace.</span></div>
     <div class="map m4" aria-label="Report map">
-      <a class="act-card" href="#act1"><span class="n">I</span><span class="t">November so far</span></a>
-      <a class="act-card" href="#act2"><span class="n">II</span><span class="t">Search</span></a>
+      <a class="act-card" href="#act1"><span class="n">I</span><span class="t">How November landed</span></a>
+      <a class="act-card" href="#act2"><span class="n">II</span><span class="t">Search &amp; reviews</span></a>
       <a class="act-card" href="#act3"><span class="n">III</span><span class="t">Automation</span></a>
       <a class="act-card" href="#act4"><span class="n">IV</span><span class="t">The plan</span></a>
     </div>
   </div>
 </header>
 <nav class="bar" aria-label="Acts"><div class="wrap">
-  <a href="#act1" data-a="act1"><b>I</b>November so far</a><a href="#act2" data-a="act2"><b>II</b>Search</a><a href="#act3" data-a="act3"><b>III</b>Automation</a><a href="#act4" data-a="act4"><b>IV</b>The plan</a>
+  <a href="#act1" data-a="act1"><b>I</b>How November landed</a><a href="#act2" data-a="act2"><b>II</b>Search &amp; reviews</a><a href="#act3" data-a="act3"><b>III</b>Automation</a><a href="#act4" data-a="act4"><b>IV</b>The plan</a>
 </div><div class="prog"><i id="prog"></i></div></nav>
 
 <!-- ================= ACT I ================= -->
 <section class="act" id="act1"><div class="wrap"><span class="big" aria-hidden="true">I</span>
   <div class="label">Act I · <span class="thru">Nov 1–14</span></div>
-  <h2>November <em>so far</em></h2>
-  <p>Where November stands at mid-month, and where it lands if the current daily pace holds.</p>
+  <h2>How November <em>landed</em></h2>
+  <p id="act1Intro">The full month, set against what the Nov 14 mid-month refresh projected.</p>
 </div></section>
 <div class="body"><div class="wrap">
   <div class="kpis" id="tiles"></div>
+  <div class="row" id="landRow">
+    <figure class="c7 rv"><h3 id="landTitle">Projected on Nov 14 vs actual<small>Full November against the mid-month projection (Nov 1–14 pace × 30 days)</small></h3><div class="cv"><canvas id="cLand"></canvas></div>
+      <figcaption>Bars: how far the full month landed above (green) or below (red) the projection made from the first 14 days. Website users is a daily average, so its "projection" is simply the Nov 1–14 average.</figcaption></figure>
+    <div class="c5 tw rv land"><table><thead><tr><th>November</th><th class="r">Projected</th><th class="r">Actual</th><th class="r">vs projection</th></tr></thead><tbody id="landTable"></tbody></table></div>
+  </div>
   <div class="row">
     <figure class="c12 rv" id="usersDaily"><h3>Website users, every day since Aug 1<small id="udSrc">GA4 · total users by day · live from the Command Center</small></h3>
       <div class="odk"><div><b id="udLast">–</b><span id="udLastL">latest day</span></div><div><b id="ud7">–</b><span>7-day average</span></div><div><b id="udVs">–</b><span>vs. summer baseline (~150/day)</span></div></div>
@@ -236,23 +248,23 @@ footer .label{color:var(--band-ink-2)}
       <figcaption>GA4, total users by day · grey dashes = 7-day average · dashed marker = Aug 17, when campaigns and the posting rhythm switched on.</figcaption></figure>
   </div>
   <div class="row">
-    <figure class="c6 rv"><h3>Instagram views<small>Views per month · <span class="thru">Nov 1–14</span> + projected month-end</small></h3><div class="cv"><canvas id="cIgViews"></canvas></div>
-      <div class="legend"><span><i style="background:var(--s3)"></i>Actual</span><span><i style="background:color-mix(in srgb,var(--s3) 30%,transparent);outline:1px dashed var(--s3)"></i>Projected rest of November</span></div>
-      <figcaption>Meta Business Suite, @pachamama_eco_village. Views fell from ~50K to ~11K a day after the Visit Us boosts stopped on Nov 4; the always-on Discovery campaign is tuned for follows instead.</figcaption></figure>
-    <figure class="c6 rv"><h3>New followers<small>Instagram follows per month · <span class="thru">Nov 1–14</span> + projected</small></h3><div class="cv"><canvas id="cFollows"></canvas></div>
+    <figure class="c6 rv"><h3>Instagram views<small>Views per month · <span class="thru">Nov 1–14</span><span class="pj"> + projected month-end</span><span class="pjv"> · dash = Nov 14 projection</span></small></h3><div class="cv"><canvas id="cIgViews"></canvas></div>
+      <div class="legend pj"><span><i style="background:var(--s3)"></i>Actual</span><span><i style="background:color-mix(in srgb,var(--s3) 30%,transparent);outline:1px dashed var(--s3)"></i>Projected rest of November</span></div>
+      <figcaption>Meta Business Suite, @pachamama_eco_village. Views fell from ~50K to ~11K a day after the Visit Us boosts stopped on Nov 4; the always-on Discovery campaign is tuned for follows instead. <span id="igPending"></span></figcaption></figure>
+    <figure class="c6 rv"><h3>New followers<small>Instagram follows per month · <span class="thru">Nov 1–14</span><span class="pj"> + projected</span><span class="pjv"> · dash = Nov 14 projection</span></small></h3><div class="cv"><canvas id="cFollows"></canvas></div>
       <figcaption>Meta Business Suite. <b id="followersNow">–</b> followers now.</figcaption></figure>
   </div>
   <div class="row">
-    <figure class="c6 rv"><h3>Conversations started<small>Instagram + Facebook messaging · per month · <span class="thru">Nov 1–14</span> + projected</small></h3><div class="cv"><canvas id="cMsgs"></canvas></div>
-      <figcaption>Meta Business Suite → Insights → Messaging.</figcaption></figure>
-    <figure class="c6 rv"><h3>Bookings build every week<small>People with open season bookings, Oct 2 → Nov 13</small></h3><div class="cv"><canvas id="cWeekly"></canvas></div>
+    <figure class="c6 rv"><h3>Conversations started<small>Instagram + Facebook messaging · per month · <span class="thru">Nov 1–14</span><span class="pj"> + projected</span><span class="pjv"> · dash = Nov 14 projection</span></small></h3><div class="cv"><canvas id="cMsgs"></canvas></div>
+      <figcaption>Meta Business Suite → Insights → Messaging. <span id="msgPending"></span></figcaption></figure>
+    <figure class="c6 rv"><h3>Bookings build every week<small>People with open season bookings, Oct 2 → Nov 27</small></h3><div class="cv"><canvas id="cWeekly"></canvas></div>
       <div class="legend"><span><i style="background:var(--s2)"></i>Visitors</span><span><i style="background:var(--s3)"></i>Volunteers</span></div>
-      <figcaption>Retreat Guru weekly registration report. Visitors = all booked people minus volunteers, so the two always add up (October weeks restated the same way). Workers and community members are not counted.</figcaption></figure>
+      <figcaption>Retreat Guru weekly registration report. Visitors = all booked people minus volunteers, so the two always add up (October weeks restated the same way). From Nov 20 the counts come straight from the Retreat Guru data feed. Workers and community members are not counted.</figcaption></figure>
   </div>
   <div class="row">
-    <figure class="c4 rv"><h3>Volunteer applications<small>Per month · <span class="thru">Nov 1–14</span> + projected</small></h3><div class="cv s"><canvas id="cVolApps"></canvas></div><figcaption>Retreat Guru, program 4253.</figcaption></figure>
-    <figure class="c4 rv"><h3>Inquiries<small>Guest inquiries per month · <span class="thru">Nov 1–14</span> + projected</small></h3><div class="cv s"><canvas id="cInq"></canvas></div><figcaption>Retreat Guru, guest inquiries.</figcaption></figure>
-    <figure class="c4 rv"><h3>Bookings made<small>Programs, stays, volunteers · <span class="thru">Nov 1–14</span> + projected</small></h3><div class="cv s"><canvas id="cBook"></canvas></div><figcaption>Retreat Guru, bookings created in the month.</figcaption></figure>
+    <figure class="c4 rv"><h3>Volunteer applications<small>Per month · <span class="thru">Nov 1–14</span><span class="pj"> + projected</span><span class="pjv"> · dash = Nov 14 projection</span></small></h3><div class="cv s"><canvas id="cVolApps"></canvas></div><figcaption>Retreat Guru, program 4253.</figcaption></figure>
+    <figure class="c4 rv"><h3>Inquiries<small>Guest inquiries per month · <span class="thru">Nov 1–14</span><span class="pj"> + projected</span><span class="pjv"> · dash = Nov 14 projection</span></small></h3><div class="cv s"><canvas id="cInq"></canvas></div><figcaption>Retreat Guru, guest inquiries.</figcaption></figure>
+    <figure class="c4 rv"><h3>Bookings made<small>Programs, stays, volunteers · <span class="thru">Nov 1–14</span><span class="pj"> + projected</span><span class="pjv"> · dash = Nov 14 projection</span></small></h3><div class="cv s"><canvas id="cBook"></canvas></div><figcaption>Retreat Guru, bookings created in the month.</figcaption></figure>
   </div>
   <div class="row">
     <figure class="c12 rv"><h3>Ad cost per program sign-up<small>Google + Meta spend ÷ program sign-ups, USD</small></h3><div class="cv s"><canvas id="cCpa"></canvas></div>
@@ -263,8 +275,8 @@ footer .label{color:var(--band-ink-2)}
 <!-- ================= ACT II ================= -->
 <section class="act" id="act2"><div class="wrap"><span class="big" aria-hidden="true">II</span>
   <div class="label">Act II · <span class="thru">Nov 1–14</span></div>
-  <h2>Search</h2>
-  <p>Organic search, tracked every day, and how many people look us up by name.</p>
+  <h2>Search <em>&amp; reviews</em></h2>
+  <p>Organic search, tracked every day, how many people look us up by name, and our rating on the Retreat Guru marketplace.</p>
 </div></section>
 <div class="body"><div class="wrap"><div class="row">
   <figure class="c7 rv" id="orgDaily"><h3>Organic search, every day<small id="odSrc">GA4 · live from the Command Center</small></h3>
@@ -274,49 +286,68 @@ footer .label{color:var(--band-ink-2)}
   <figure class="c5 rv"><h3 id="brandTitle">People searching our name<small>Google clicks on "pachamama" searches</small></h3>
     <div class="cv s"><canvas id="cBrand"></canvas></div>
     <div class="kpis k2"><div class="kpi"><span class="v num" id="kBrand28">–</span><span class="d" id="kBrand28D">brand clicks, last 28 days</span></div><div class="kpi"><span class="v num" id="kBrandNov">–</span><span class="d" id="kBrandNovD">brand clicks, Nov 1–14</span></div></div>
-    <figcaption>Google Search Console. Bars: October full month vs November so far + projected month-end.</figcaption></figure>
+    <figcaption id="brandCap">Google Search Console. Bars: October full month vs November.</figcaption></figure>
+</div>
+<div class="row">
+  <figure class="c12 rv rate-fig" id="rateFig"><h3>Reviews: from weak spot to the edge of the pack<small>Retreat Guru marketplace centre rating, out of 5</small></h3>
+    <div class="rate" aria-label="PachaMama rating up from 4.22 in October to 4.59 now; competitors 4.61 to 5.00">
+      <div class="rate-track">
+        <div class="rate-band" style="--from:4.6;--to:5.0"><span>Where competitors sit · 4.6 – 5.0</span></div>
+        <div class="rate-dots" id="rateDots"></div>
+        <div class="rate-was" style="--v:4.22"><b>4.22</b><span>October</span></div>
+        <div class="rate-move" style="--a:4.22;--b:4.59"></div>
+        <div class="rate-us" style="--v:4.59"><b>4.59</b><span>PachaMama now</span></div>
+      </div>
+      <div class="rate-axis"><span style="--v:3.5">3.5</span><span style="--v:4.0">4.0</span><span style="--v:4.5">4.5</span><span style="--v:5.0">5.0</span></div>
+    </div>
+    <div class="kpis k3" style="gap:8px">
+      <div class="kpi"><span class="v up num">4.59</span><span class="d">PachaMama on the Retreat Guru marketplace now (4.22 in October)</span></div>
+      <div class="kpi"><span class="v up num">+0.37</span><span class="d">up since the October report (Oct 2026: lowest of the centres on the Costa Rica meditation page)</span></div>
+      <div class="kpi"><span class="v num">0.02</span><span class="d">behind Tierramor (4.61), the lowest-rated competitor; Peace Retreat 4.73 · Soltara 4.98 · Ananda 4.99 · Rythmia 5.00</span></div>
+    </div>
+    <figcaption>Retreat Guru marketplace. PachaMama's rating as of Dec 1, 2026; competitor ratings as of Oct 2026 (not re-checked). A few more reviews from happy guests puts us inside the competitor band (Ren's area).</figcaption></figure>
 </div></div></div>
 
 <!-- ================= ACT III ================= -->
 <section class="act" id="act3"><div class="wrap"><span class="big" aria-hidden="true">III</span>
-  <div class="label">Act III · week of Nov 6–13</div>
+  <div class="label">Act III · week of Nov 20–27</div>
   <h2>The <em>booking router</em></h2>
-  <p>Every booking runs through Retreat Guru → Zapier → Flodesk. This is how reliably those runs landed in the latest weekly health check.</p>
+  <p>Every booking runs through Retreat Guru → Zapier → Flodesk. This is how reliably those runs landed in the latest weekly health check (Nov 27).</p>
 </div></section>
 <div class="body"><div class="wrap">
   <div class="kpis" id="routerTiles"></div>
   <div class="row">
-    <figure class="c7 rv"><h3>Emails delivered by the router<small>Nov 6–13, by sequence</small></h3><div class="cv s"><canvas id="cRouter"></canvas></div>
-      <figcaption>Flodesk deliveries as read by the Zapier agent's weekly health check (Nov 13). Visitor orientation shows 0 in a week with 20+ visitor confirmations: being checked.</figcaption></figure>
-    <div class="c5 tw rv"><table><thead><tr><th>Check · Nov 13</th><th>Status</th></tr></thead><tbody id="routerChecks"></tbody></table></div>
+    <figure class="c7 rv"><h3>Emails queued for the next 7 days<small>Active router queue at Nov 27, by sequence</small></h3><div class="cv s"><canvas id="cRouter"></canvas></div>
+      <figcaption>Zapier agent's weekly health check (Nov 27). Flodesk delivery proof wasn't possible this week (the Flodesk session had expired), so delivered counts return next week. The 8 post-program rows with a blank status are being switched on in a live session.</figcaption></figure>
+    <div class="c5 tw rv"><table><thead><tr><th>Check · Nov 27</th><th>Status</th></tr></thead><tbody id="routerChecks"></tbody></table></div>
   </div>
 </div></div>
 
 <!-- ================= ACT IV ================= -->
 <section class="act" id="act4"><div class="wrap"><span class="big" aria-hidden="true">IV</span>
-  <div class="label">Act IV · weekly report of Nov 13</div>
+  <div class="label">Act IV · weekly report of Nov 27</div>
   <h2>The plan, <em>measured weekly</em></h2>
   <p>Programs against last season, the booking pipeline, the volunteer funnel, and the next 30 days.</p>
 </div></section>
 <div class="body airy"><div class="wrap">
-  <figure class="rv"><h3>Where to push: programs vs last season<small>Sign-ups at Nov 12 vs the same date in 2025</small></h3>
+  <figure class="rv"><h3>Where to push: programs vs last season<small>Sign-ups at Nov 27 vs the same date in 2025</small></h3>
     <div class="legend"><span><i style="background:var(--s1)"></i>Now (2026-27)</span><span><i style="background:var(--base)"></i>Same date last season</span><span><i style="background:var(--gold)"></i>Started: final count</span><span><i style="background:color-mix(in srgb,var(--gold) 35%,transparent)"></i>Last season's final</span></div>
     <div class="cv xl"><canvas id="cYoY"></canvas></div>
-    <figcaption>Retreat Guru weekly registration report. Once a program starts, its count is final and is compared with last season's final. November Breathwork: final 7, confirmed by PachaMama.</figcaption></figure>
+    <figcaption>Retreat Guru weekly registration report. Once a program starts, its count is final and is compared with last season's final. November Breathwork: final 7, confirmed by PachaMama. Transformation Cycle started Nov 25 with no sign-ups in Retreat Guru.</figcaption></figure>
   <div class="row">
-    <figure class="c6 rv"><h3>Turn pending into paid<small>460 open booking records, Nov 13</small></h3>
+    <figure class="c6 rv"><h3>Turn pending into paid<small>540 open booking records, Nov 27</small></h3>
       <div class="prop" id="propStatus" role="img" aria-label="Booking status, Nov 13"></div><div class="legend" id="propLegend"></div>
-      <div class="kpis k2"><div class="kpi"><span class="v num up">+64</span><span class="d">paid since Oct 30</span></div><div class="kpi"><span class="v num up">−30</span><span class="d">pending since Oct 30</span></div></div>
-      <figcaption>Retreat Guru weekly registration report.</figcaption></figure>
-    <figure class="c6 rv"><h3>Volunteer funnel<small>Season to date, Nov 13</small></h3>
+      <div class="kpis k2"><div class="kpi"><span class="v num up">203</span><span class="d">paid booking records</span></div><div class="kpi"><span class="v num">151</span><span class="d">still pending: the email team's list to chase</span></div></div>
+      <figcaption>Retreat Guru weekly registration report. From Nov 27 these are main registrations only (package sub-records no longer counted twice), so there's no week-on-week change this time.</figcaption></figure>
+    <figure class="c6 rv"><h3>Volunteer funnel<small>Season to date, Nov 27</small></h3>
       <div class="funnel" id="funnel"></div>
-      <figcaption>Retreat Guru. 26 new applications Nov 1–14. The page → form → submit steps from GA4 come with the month-end refresh.</figcaption></figure>
+      <figcaption>Retreat Guru. <span id="volNov">67</span> new applications in November (the Nov 14 pace projected ~56). Applications cover every pipeline status.</figcaption></figure>
   </div>
-  <div class="next rv"><h3>Next 30 days<small>Nov 16 → Dec 15</small></h3><div class="nextgrid" id="next30"></div></div>
+  <div class="next rv"><h3>Next 30 days<small>Dec 1 → Dec 31</small></h3><div class="nextgrid" id="next30"></div></div>
 </div></div>
 
 <footer><div class="wrap"><div class="label">Sources</div>
-  <div>Live from the PachaMama Command Center: GA4, Google Search Console, Retreat Guru, Google Ads, Meta (via the Meta agent's daily run). Weekly figures: the Retreat Guru weekly registration report and the Zapier agent's weekly email health check. Mid-month refreshes cover part of the month only; projections are the month-to-date total ÷ days elapsed × days in the month.</div>
+  <div>Live from the PachaMama Command Center: GA4, Google Search Console, Retreat Guru, Google Ads, Meta (via the Meta agent's daily run). Weekly figures: the Retreat Guru weekly registration report and the Zapier agent's weekly email health check. The Nov 14 projection = Nov 1–14 total ÷ 14 × 30, from the mid-month refresh published Nov 15. Retreat Guru marketplace rating: Dec 1, 2026.</div>
   <div>Prepared by Kayel Rion · PachaMama Eco Village · <a href="/2026-10/" style="color:var(--band-ink)">October 2026 report</a></div>
 </div></footer>
 
@@ -334,28 +365,31 @@ const FEED='https://calm-rugelach-b0c748.netlify.app/api/report/public';
 
 /* ---- weekly figures not in the live feed (Retreat Guru weekly report + Zapier health check). Update each Friday. ---- */
 const WEEKLY={
-  asOf:'Nov 13',
-  people:[['Oct 2',58,30],['Oct 9',65,30],['Oct 16',76,34],['Oct 23',94,36],['Oct 30',108,44],['Nov 6',109,47],['Nov 13',125,49]],   // [week, visitors, volunteers]; Oct weeks restated with the 11-13 rule (visitors = total − volunteers)
-  status:[['Paid',169,'--s3'],['Pending',141,'--s1'],['Reserved',60,'--s2'],['Pay on arrival',51,'--gold'],['Checked in',27,'--sage'],['Checked out',12,'--base']],
+  asOf:'Nov 27',
+  people:[['Oct 2',58,30],['Oct 9',65,30],['Oct 16',76,34],['Oct 23',94,36],['Oct 30',108,44],['Nov 6',109,47],['Nov 13',125,49],['Nov 20',136,52],['Nov 27',152,56]],   // [week, visitors, volunteers]; Oct weeks restated with the 11-13 rule (visitors = total − volunteers); Nov 20 recounted from the RG feed
+  status:[['Paid',203,'--s3'],['Pending',151,'--s1'],['Pay on arrival',70,'--gold'],['Reserved',57,'--s2'],['Checked in',39,'--sage'],['Checked out',20,'--base']],
   yoy:[ // [program, now, same date last season, last season final, started?]
-   ['Early Nov Body Cleanse',9,12,12,1],['Nov Breathwork Training',7,16,16,1],['Transformation Cycle',1,7,7,0],['Late Nov Body Cleanse',1,3,9,0],
-   ['Dec Wisdom of Breath',2,2,5,0],['Dec Medicine of Mantra',2,3,8,0],['Dec Silent + Vipassana + Who Is In',23,17,61,0],
-   ['Dec Family Constellation',5,3,21,0],['Jan Body Cleanse',4,12,30,0],['Jan 5 Days to Live and Die',2,0,19,0],['Jan Restorative YTT',3,0,5,0],
-   ['Red Temple L1',4,1,20,0],['Feb Silence-Music-Prayer',1,2,20,0],['Feb Silent Retreat',5,1,34,0],['Volunteer Exchange',49,43,103,0]],
-  funnel:[['Volunteer applications (season)',179,''],['Booked as volunteers',49,'real']],
-  router:{tiles:[['52/52','morning intake matched to Retreat Guru','up'],['9/9','Zaps switched on','up'],['2','Zap errors (Nov 11, Flodesk step missing the email)',''],['4','paid guests missed their post-program email','bad']],
-    sends:[['Program confirmation',44],['Visitor confirmation',20],['Volunteer orientation',9],['Post-program',2],['Visitor orientation',0]],
-    checks:[['Morning intake match','52/52','good'],['Zaps on','9/9','good'],['Errors','2 on Nov 11','warn'],['Missed post-program emails','4 (blank Flow Status rows)','bad'],['Zapier tasks','1,147 / 2,000 · ~1,850 by Nov 24','warn'],['Approved skips','2 of 2 applied','good']]},
+   ['Early Nov Body Cleanse',9,12,12,1],['Nov Breathwork Training',7,16,16,1],['Transformation Cycle',0,7,7,1],['Late Nov Body Cleanse',4,8,9,0],
+   ['Dec Wisdom of Breath',1,2,5,0],['Dec Medicine of Mantra',3,3,8,0],['Dec Silent + Vipassana + Who Is In',28,19,61,0],
+   ['Dec Family Constellation',6,9,21,0],['Jan Body Cleanse',7,13,30,0],['Jan 5 Days to Live and Die',3,2,19,0],['Jan Restorative YTT',3,0,5,0],
+   ['Red Temple L1',4,1,20,0],['Feb Silence-Music-Prayer',1,2,20,0],['Feb Silent Retreat',6,2,34,0],['Volunteer Exchange',56,51,103,0]],
+  funnel:[['Volunteer applications (season)',217,''],['Booked as volunteers',56,'real']],
+  router:{tiles:[['77/77','morning intake matched to Retreat Guru','up'],['12/12','Zaps switched on (9 core + 3 arrival/deposit)','up'],['0','Zap errors Nov 20–27','up'],['8','paid guests still missing their post-program email','bad']],
+    sends:[['Orientation',0],['Pre-arrival',6],['Post-program',8]],
+    checks:[['Morning intake match','77/77','good'],['Zaps on','12/12','good'],['Errors Nov 20–27','none','good'],['Missed post-program emails','8 (blank Flow Status rows)','bad'],['Flodesk delivery proof','not checked (session expired)','warn'],['Zapier tasks','483 / 2,000 · reset Nov 24','good']]},
   next30:[
-   ['Fix the router rows with a blank status','4 paid guests got no post-program email; more may be hiding','Rion OK → Zapier agent'],
-   ['Square (1:1) creative for the Body Cleanse January ad','The carousel gets cropped in the Instagram feed','Rion + Claude'],
-   ['Google review, Nov 27: themed campaigns, "Retreats" first','One mixed setup → one campaign per program family','Rion + Claude'],
-   ['Match GA4 events to Retreat Guru registrations (~Nov 20)','Decides whether Meta can optimise for registrations','Claude'],
-   ['Chase pending → paid','141 pending booking records','Email team'],
-   ['Silent Dec: early bird closes Dec 9, ads end Dec 12','Early-bird copy must come off on time','Rion'],
-   ['Body Cleanse January to $40/day from Dec 10','Deadline push to Dec 20','Rion'],
+   ['Switch on the 8 blank router rows','8 paid guests never got their post-program email; Claude does it in a live session','Rion OK → Claude'],
+   ['Silent Dec: early bird closes Dec 9, ads end Dec 12','28 signed up vs 19 at this point last year; early-bird copy must come off on time','Rion'],
+   ['Body Cleanse January to $40/day from Dec 10','7 signed up vs 13 last year: the program furthest behind. Push to Dec 20','Rion'],
+   ['Google review, Fri Dec 11','Retreats at $30/day, Visit PachaMama $40, Volunteer $10; still on Maximize Clicks','Rion + Claude'],
+   ['Review drive: past 4.61','4.59 now; a handful of 5-star reviews puts us inside the competitor band','Ren'],
+   ['Kiara & Gaston on site Dec 10–22','Shot list from the photographer season plan','Rion'],
+   ['Chase pending → paid','151 pending booking records','Email team'],
    ['Guest Desk rulebook: deposits, volunteer price, minimum stay','One answer for every guest question','Rion + Romina']]
 };
+/* ---- the Nov 14 mid-month refresh (published Nov 15): month-to-date Nov 1–14. Projection = value ÷ 14 × 30. ---- */
+const MID={days:14,igViews:274522,igFollows:1397,conversations:159,volunteerApps:26,inquiries:21,bookings:108,programRegs:35,brandClicks:327,usersPerDay:338,gSpend:1163,mSpend:1211};
+const midProj=k=>k==='usersPerDay'?MID[k]:Math.round(MID[k]/MID.days*30);
 const CPA_HIST={l:['Aug 12–31','Aug 31–Sep 15','Sep 15–30','Sep 30–Oct 11'],v:[104,171,218,246]};
 
 /* ---- month-to-date maths ---- */
@@ -373,18 +407,22 @@ function base(){const ink2=css('--ink-2'),ink3=css('--ink-3'),rule=css('--rule')
     plugins:{legend:{display:false},tooltip:{backgroundColor:surf,titleColor:ink,bodyColor:ink2,borderColor:rule,borderWidth:1,padding:10,boxPadding:4,callbacks:{}}},
     scales:{x:{stacked:true,grid:{display:false},border:{color:rule},ticks:{color:ink3,maxRotation:0,autoSkip:true}},y:{stacked:true,grid:{color:rule},border:{display:false},ticks:{color:ink3},beginAtZero:true}}}}
 const bar=(c,d,x)=>Object.assign({data:d,backgroundColor:c,borderRadius:{topLeft:4,topRight:4},borderSkipped:'bottom',maxBarThickness:48},x||{});
+const pct=(a,p)=>{const d=Math.round((a/p-1)*100);return (d>0?'+':d<0?'−':'±')+Math.abs(d)+'% vs projection'};
 const big=v=>v>=1e6?(v/1e6).toFixed(v%1e6?1:0)+'M':v>=1e3?Math.round(v/1e3)+'K':v;
 /* monthly series: solid = actual, faded extension on the current month = projected month-end */
 function monthly(id,ser,colorVar,unit,opt){opt=opt||{};mk[id]=()=>{if(!ser.l.length)return null;const o=base();const c=css(colorVar);const last=ser.l.length-1,isCur=ser.l[last]===PAGE&&partial();
   if(opt.big)o.scales.y.ticks.callback=big;
   const ext=ser.v.map((v,i)=>i===last&&isCur?proj(v)-v:null);
   o.plugins.tooltip.callbacks.label=i=>i.datasetIndex===0?' '+fmt(i.raw)+' '+unit+(ser.l[i.dataIndex]===PAGE&&partial()?' ('+rng()+')':''):' ~'+fmt(ser.v[i.dataIndex]+i.raw)+' projected for all of November';
+  if(!partial()&&opt.key&&MID[opt.key]!=null&&ser.l[last]===PAGE){const pj=midProj(opt.key);o.plugins.tooltip.callbacks.footer=it=>ser.l[it[0].dataIndex]===PAGE?'Nov 14 projection: ~'+fmt(pj)+' · '+pct(ser.v[last],pj):'';
+    const ds=[bar(ser.l.map(k=>k===PAGE?c:c+'99'),ser.v,{maxBarThickness:opt.thin||48}),{type:'line',data:ser.l.map((k,i)=>i===last?pj:null),borderColor:css('--ink'),pointStyle:'line',pointRadius:18,pointBorderWidth:3.5,order:-1,pointHoverRadius:14,showLine:false,stack:'proj',label:'Nov 14 projection'}];
+    o.plugins.tooltip.filter=i=>i.datasetIndex===0;return {type:'bar',data:{labels:ser.l.map(ym),datasets:ds},options:o}}
   o.plugins.tooltip.filter=i=>i.raw!=null;
   return {type:'bar',data:{labels:ser.l.map(ym),datasets:[bar(ser.l.map(k=>k===PAGE?c:c+'99'),ser.v,{borderRadius:ser.v.map((v,i)=>i===last&&isCur?0:{topLeft:4,topRight:4}),maxBarThickness:opt.thin||48}),
     bar(c+'40',ext,{borderColor:c,borderWidth:1.5,borderDash:[4,3],maxBarThickness:opt.thin||48})]},options:o}}}
 const S={ig:{l:[],v:[]},fol:{l:[],v:[]},msg:{l:[],v:[]},vol:{l:[],v:[]},inq:{l:[],v:[]},book:{l:[],v:[]}};
-monthly('cIgViews',S.ig,'--s3','views',{big:1});monthly('cFollows',S.fol,'--s3','new follows');monthly('cMsgs',S.msg,'--s2','conversations',{thin:30});
-monthly('cVolApps',S.vol,'--s3','applications');monthly('cInq',S.inq,'--s2','inquiries');monthly('cBook',S.book,'--s1','bookings');
+monthly('cIgViews',S.ig,'--s3','views',{big:1,key:'igViews'});monthly('cFollows',S.fol,'--s3','new follows',{key:'igFollows'});monthly('cMsgs',S.msg,'--s2','conversations',{thin:30,key:'conversations'});
+monthly('cVolApps',S.vol,'--s3','applications',{key:'volunteerApps'});monthly('cInq',S.inq,'--s2','inquiries',{key:'inquiries'});monthly('cBook',S.book,'--s1','bookings',{key:'bookings'});
 
 mk.cWeekly=()=>{const o=base();const p=WEEKLY.people;
   o.plugins.tooltip.callbacks.footer=it=>'Total: '+(p[it[0].dataIndex][1]+p[it[0].dataIndex][2]);const surf=css('--surface');
@@ -392,12 +430,19 @@ mk.cWeekly=()=>{const o=base();const p=WEEKLY.people;
     bar(css('--s2'),p.map(r=>r[1]),{label:'Visitors',borderRadius:0,borderColor:surf,borderWidth:{top:2}}),
     bar(css('--s3'),p.map(r=>r[2]),{label:'Volunteers'})]},options:o}};
 
+let LAND=null;
+mk.cLand=()=>{if(!LAND||!LAND.length)return null;const o=base();o.indexAxis='y';o.interaction={mode:'index',intersect:false,axis:'y'};
+  o.scales={x:{grid:{color:css('--rule')},border:{display:false},ticks:{color:css('--ink-3'),callback:v=>(v>0?'+':'')+v+'%'}},y:{grid:{display:false},ticks:{color:css('--ink-2'),autoSkip:false}}};
+  o.plugins.tooltip.callbacks.label=i=>{const r=LAND[i.dataIndex];return ' Projected ~'+r.f(r.p)+' · actual '+r.f(r.a)};
+  return {type:'bar',data:{labels:LAND.map(r=>r.n),datasets:[{data:LAND.map(r=>r.d),backgroundColor:LAND.map(r=>r.d>=0?css('--s3'):css('--s1')),borderRadius:4,barPercentage:.7,minBarLength:3}]},options:o}};
 let CPA=null;
 mk.cCpa=()=>{const o=base();o.scales.y.ticks.callback=v=>'$'+v;o.plugins.tooltip.callbacks.label=i=>' $'+i.raw+' per sign-up';const l=CPA_HIST.l.slice(),v=CPA_HIST.v.slice();if(CPA){l.push(rng());v.push(CPA)}
   const c=css('--s1');return {type:'bar',data:{labels:l,datasets:[bar(l.map((_,i)=>i===l.length-1&&CPA?c:c+'99'),v)]},options:o}};
 
 let BR=null;
 mk.cBrand=()=>{if(!BR)return null;const o=base();o.plugins.tooltip.filter=i=>i.raw!=null;o.plugins.tooltip.callbacks.label=i=>i.datasetIndex===0?' '+fmt(i.raw)+' clicks':' ~'+fmt(BR.nov+i.raw)+' projected for November';const c=css('--s2');
+  if(!partial()){o.plugins.tooltip.filter=i=>i.datasetIndex===0;o.plugins.tooltip.callbacks.footer=it=>it[0].dataIndex===1?'Nov 14 projection: ~'+fmt(midProj('brandClicks'))+' · '+pct(BR.nov,midProj('brandClicks')):'';
+    return {type:'bar',data:{labels:['October','November'],datasets:[bar([c+'99',c],[BR.oct,BR.nov]),{type:'line',data:[null,midProj('brandClicks')],borderColor:css('--ink'),pointStyle:'line',pointRadius:18,pointBorderWidth:3.5,order:-1,pointHoverRadius:14,showLine:false,stack:'proj'}]},options:o}}
   return {type:'bar',data:{labels:['October',partial()?rng():'November'],datasets:[bar([c+'99',c],[BR.oct,BR.nov],{borderRadius:partial()?[{topLeft:4,topRight:4},0]:{topLeft:4,topRight:4}}),bar(c+'40',[null,partial()?proj(BR.nov)-BR.nov:null],{borderColor:c,borderWidth:1.5,borderDash:[4,3]})]},options:o}};
 
 mk.cYoY=()=>{const o=base();const y=WEEKLY.yoy;o.indexAxis='y';o.interaction={mode:'index',intersect:false,axis:'y'};o.scales={x:{grid:{color:css('--rule')},border:{display:false},ticks:{color:css('--ink-3')},beginAtZero:true},y:{grid:{display:false},ticks:{color:css('--ink-2'),autoSkip:false,font:{size:11}}}};
@@ -409,12 +454,14 @@ mk.cYoY=()=>{const o=base();const y=WEEKLY.yoy;o.indexAxis='y';o.interaction={mo
     {label:'Compare',data:y.map(r=>r[4]?r[3]:r[2]),backgroundColor:y.map(r=>r[4]?g+'59':css('--base')),borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',barPercentage:.8,categoryPercentage:.75}]},options:o}};
 
 mk.cRouter=()=>{const o=base();o.indexAxis='y';o.interaction={mode:'index',intersect:false,axis:'y'};o.scales={x:{grid:{color:css('--rule')},border:{display:false},ticks:{color:css('--ink-3')},beginAtZero:true},y:{grid:{display:false},ticks:{color:css('--ink-2')}}};
-  o.plugins.tooltip.callbacks.label=i=>' '+i.raw+' delivered'+(i.dataIndex===1?' (at least)':'');const r=WEEKLY.router.sends;
+  o.plugins.tooltip.callbacks.label=i=>' '+i.raw+' queued';const r=WEEKLY.router.sends;
   return {type:'bar',data:{labels:r.map(x=>x[0]),datasets:[{data:r.map(x=>x[1]),backgroundColor:r.map(x=>x[1]===0?css('--s1'):css('--s3')),borderRadius:{topRight:4,bottomRight:4},borderSkipped:'left',barPercentage:.7,minBarLength:3}]},options:o}};
 
 function build(id){const el=document.getElementById(id);if(!el||!mk[id]||!window.Chart)return;const cfg=mk[id]();if(charts[id])charts[id].destroy();if(cfg)charts[id]=new Chart(el,cfg)}
 function buildAll(){Object.keys(mk).forEach(build)}
 
+/* ---- Retreat Guru competitor dots (ratings Oct 2026) ---- */
+(function(){const el=document.getElementById('rateDots');if(!el)return;[['Tierramor',4.61],['Peace Retreat',4.73],['Soltara',4.98],['Ananda Lodge',4.99],['Rythmia',5.0],['Tierra Encantada',5.0]].forEach((d,i)=>{const n=document.createElement('i');n.style.setProperty('--v',d[1]);n.style.setProperty('--y',22+(i%3)*36);n.title=d[0]+' '+d[1].toFixed(2);el.appendChild(n)})})();
 /* ---- static pieces ---- */
 (function(){const st=WEEKLY.status,tot=st.reduce((a,b)=>a+b[1],0),pr=document.getElementById('propStatus'),lg=document.getElementById('propLegend');
   st.forEach(s=>{const d=document.createElement('div');d.style.flexGrow=s[1];d.style.background='var('+s[2]+')';d.textContent=s[1]/tot>.09?s[1]:'';d.title=s[0]+' '+s[1];pr.appendChild(d);
@@ -429,16 +476,17 @@ function buildAll(){Object.keys(mk).forEach(build)}
 /* ---- tiles ---- */
 function tiles(D,P){const el=document.getElementById('tiles');el.innerHTML='';
   const t=(v,d,cls)=>{const k=document.createElement('div');k.className='kpi';k.innerHTML='<span class="v num '+(cls||'')+'">'+v+'</span><span class="d">'+d+'</span>';el.appendChild(k)};
-  const pace=(v,pv,f)=>{f=f||fmt;return partial()?' · on pace for ~'+f(proj(v))+(pv!=null?' (Oct '+f(pv)+')':''):(pv!=null?' (Oct '+f(pv)+')':'')};const bigF=v=>v>=1e6?(v/1e6).toFixed(2)+'M':Math.round(v/1e3)+'K';
+  const pace=(v,pv,f,k)=>{f=f||fmt;if(partial())return ' · on pace for ~'+f(proj(v))+(pv!=null?' (Oct '+f(pv)+')':'');const m=k&&MID[k]!=null&&k!=='igViews'&&k!=='conversations'?' · Nov 14 projection ~'+f(midProj(k)):'';return m+(pv!=null?' (Oct '+f(pv)+')':'')};const bigF=v=>v>=1e6?(v/1e6).toFixed(2)+'M':Math.round(v/1e3)+'K';
   const r=rng();
-  if(D.igViews!=null)t(bigF(D.igViews),'Instagram views, '+r+pace(D.igViews,P.igViews,bigF));
+  if(D.igViews!=null)t(bigF(D.igViews),'Instagram views, '+r+pace(D.igViews,P.igViews,bigF,'igViews'));
   if(D.usersPerDay!=null)t('~'+fmt(D.usersPerDay),'website users a day, '+r+(P.usersPerDay?' (Oct ~'+fmt(P.usersPerDay)+')':''),D.usersPerDay>(P.usersPerDay||0)?'up':'');
   const p=WEEKLY.people,last=p[p.length-1],first=p[0];t(fmt(last[1]+last[2]),'people booked for the season, '+last[0]+' ('+(last[1]+last[2]-first[1]-first[2]>=0?'+':'')+(last[1]+last[2]-first[1]-first[2])+' since '+first[0]+')','up');
-  if(D.conversations!=null)t(fmt(D.conversations),'conversations started, '+r+pace(D.conversations,P.conversations));
-  if(D.volunteerApps!=null)t(fmt(D.volunteerApps),'volunteer applications, '+r+pace(D.volunteerApps,P.volunteerApps));
-  if(D.inquiries!=null)t(fmt(D.inquiries),'inquiries, '+r+pace(D.inquiries,P.inquiries));
-  if(D.bookings!=null)t(fmt(D.bookings),'bookings made, '+r+pace(D.bookings,P.bookings));
-  if(D.igFollows!=null)t('+'+fmt(D.igFollows),'new Instagram follows, '+r+(D.igFollowers?' · '+fmt(D.igFollowers)+' followers':''),'up');
+  if(D.conversations!=null)t(fmt(D.conversations),'conversations started, '+r+pace(D.conversations,P.conversations,null,'conversations'));
+  if(D.volunteerApps!=null)t(fmt(D.volunteerApps),'volunteer applications, '+r+pace(D.volunteerApps,P.volunteerApps,null,'volunteerApps'));
+  if(D.inquiries!=null)t(fmt(D.inquiries),'inquiries, '+r+pace(D.inquiries,P.inquiries,null,'inquiries'));
+  if(D.bookings!=null)t(fmt(D.bookings),'bookings made, '+r+pace(D.bookings,P.bookings,null,'bookings'));
+  if(D.igFollows!=null)t('+'+fmt(D.igFollows),'new Instagram follows, '+r+(partial()?'':' · Nov 14 projection ~'+fmt(midProj('igFollows')))+(D.igFollowers?' · '+fmt(D.igFollowers)+' followers':''),'up');
+  if(!partial()&&D.programRegs!=null)t(fmt(D.programRegs),'program sign-ups, November · Nov 14 projection ~'+fmt(midProj('programRegs'))+(P.programRegs!=null?' (Oct '+fmt(P.programRegs)+')':''),D.programRegs>=midProj('programRegs')?'up':'');
 }
 
 /* ---- daily panels (same maths as the cockpit) ---- */
@@ -478,14 +526,27 @@ function applyFeed(f){
   if(f.publishedAt){const pub=new Date(new Date(f.publishedAt).getTime()-6*36e5);const t=new Date(Date.UTC(pub.getUTCFullYear(),pub.getUTCMonth(),pub.getUTCDate()-1));
     const tym=t.toISOString().slice(0,7);DAYS=dim(PAGE);ELAPSED=tym===PAGE?t.getUTCDate():tym>PAGE?DAYS:DAYS;THRU=t;
     setT('repUpdated','Updated '+new Date(f.publishedAt).toLocaleDateString('en-US',{month:'short',day:'numeric',year:'numeric'}))}
-  if(partial()){document.querySelectorAll('.thru').forEach(e=>e.textContent=rng());setT('partRange',rng()+' only');
+  if(partial()){document.getElementById('partBar').classList.remove('gone');document.getElementById('landRow').hidden=true;document.querySelectorAll('.thru').forEach(e=>e.textContent=rng());setT('partRange',rng()+' only');
     setT('partNote','This is a mid-month refresh: every number covers '+rng()+' ('+ELAPSED+' of '+DAYS+' days), not the full month. Faded bar ends are the month-end projection at the current daily pace. The full November page follows the month-end refresh.')}
-  else{document.querySelectorAll('.thru').forEach(e=>e.textContent='November');document.getElementById('partBar').classList.add('gone')}
+  else{document.querySelectorAll('.thru').forEach(e=>e.textContent='November');document.body.classList.add('full');document.getElementById('partBar').classList.add('gone')}
   const put=(s,key,from)=>yms.forEach(y=>{if((!from||y>=from)&&mo[y][key]!=null){s.l.push(y);s.v.push(mo[y][key])}});
   put(S.ig,'igViews','2025-08');put(S.fol,'igFollows');put(S.msg,'conversations');put(S.vol,'volunteerApps');put(S.inq,'inquiries');put(S.book,'bookings','2026-10');
-  if(D.programRegs&&(D.gSpend!=null||D.mSpend!=null)){CPA=Math.round(((D.gSpend||0)+(D.mSpend||0))/D.programRegs);
+  if(!partial()){setT('act1Intro','The full month, Nov 1–30, set against what the Nov 14 mid-month refresh projected at that pace.');
+    const L=[['Volunteer applications','volunteerApps'],['Program sign-ups','programRegs'],['New Instagram follows','igFollows'],['Bookings made','bookings'],['Brand search clicks','brandClicks'],['Inquiries','inquiries'],['Website users / day','usersPerDay'],['Instagram views','igViews'],['Conversations started','conversations'],['Google Ads spend','gSpend','$'],['Meta spend','mSpend','$']];
+    LAND=[];const tb=document.getElementById('landTable');tb.innerHTML='';
+    L.forEach(([n,k,u])=>{const a=D[k],pj=midProj(k),f=v=>(u||'')+fmt(v);const tr=document.createElement('tr');
+      if(a==null){tr.innerHTML='<td>'+n+'</td><td class="r">~'+f(pj)+'</td><td class="r" colspan="2" style="color:var(--ink-3)">full month pending</td>';tb.appendChild(tr);return}
+      const d=Math.round((a/pj-1)*100);LAND.push({n,a,p:pj,d,f});
+      tr.innerHTML='<td>'+n+'</td><td class="r">~'+f(pj)+'</td><td class="r"><b>'+f(a)+'</b></td><td class="r '+(d>2?'up':d<-2?'dn':'eq')+'">'+(d>0?'+':d<0?'−':'±')+Math.abs(d)+'%</td>';tb.appendChild(tr)});
+    LAND.sort((x,y)=>y.d-x.d);
+    if(D.igViews==null)setT('igPending','November\'s full-month views are still being pulled from Meta Business Suite; the mid-month count was 274K for Nov 1–14.');
+    if(D.conversations==null)setT('msgPending','November\'s full-month count is still being pulled (159 in Nov 1–14).');
+    if(D.volunteerApps!=null)setT('volNov',fmt(D.volunteerApps));
+    setT('brandCap','Google Search Console. Bars: October vs the full November; the dash marks the Nov 14 projection.')}
+  if(D.programRegs&&(partial()?(D.gSpend!=null||D.mSpend!=null):(D.gSpend!=null&&D.mSpend!=null))){CPA=Math.round(((D.gSpend||0)+(D.mSpend||0))/D.programRegs);
     setT('cpaNote',rng()+': $'+fmt((D.gSpend||0)+(D.mSpend||0))+' spend ÷ '+D.programRegs+' program sign-ups.')}
-  if(D.brandClicks!=null&&P.brandClicks!=null){BR={oct:P.brandClicks,nov:D.brandClicks};setT('kBrandNov',fmt(D.brandClicks));setT('kBrandNovD','brand clicks, '+rng()+(partial()?' · on pace for ~'+fmt(proj(D.brandClicks))+' (Oct '+fmt(P.brandClicks)+')':''))}
+  if(D.brandClicks!=null&&P.brandClicks!=null){BR={oct:P.brandClicks,nov:D.brandClicks};setT('kBrandNov',fmt(D.brandClicks));setT('kBrandNovD','brand clicks, '+rng()+(partial()?' · on pace for ~'+fmt(proj(D.brandClicks))+' (Oct '+fmt(P.brandClicks)+')':' · Nov 14 projection ~'+fmt(midProj('brandClicks'))+' (Oct '+fmt(P.brandClicks)+')'))}
+  if(!partial()&&D.programRegs&&D.mSpend==null)setT('cpaNote','November: Google spent $'+fmt(D.gSpend||0)+' for '+D.programRegs+' program sign-ups; the November bar is added once Meta\'s full-month spend is in.');
   if(D.igFollowers!=null)setT('followersNow',fmt(D.igFollowers));
   tiles(D,P);buildAll();
 }
