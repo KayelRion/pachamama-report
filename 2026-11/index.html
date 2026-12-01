@@ -252,9 +252,9 @@ footer .label{color:var(--band-ink-2)}
   <div class="row">
     <figure class="c6 rv"><h3>Conversations started<small>Instagram + Facebook messaging · per month · <span class="thru">Nov 1–14</span><span class="pj"> + projected</span><span class="pjv"> · dash = Nov 14 projection</span></small></h3><div class="cv"><canvas id="cMsgs"></canvas></div>
       <figcaption>Meta Business Suite → Insights → Messaging. <span id="msgPending"></span></figcaption></figure>
-    <figure class="c6 rv"><h3>Bookings build every week<small>People with open season bookings, Oct 2 → Nov 27</small></h3><div class="cv"><canvas id="cWeekly"></canvas></div>
+    <figure class="c6 rv"><h3>Bookings build every week<small>People with open season bookings, Oct 2 → Dec 1</small></h3><div class="cv"><canvas id="cWeekly"></canvas></div>
       <div class="legend"><span><i style="background:var(--s2)"></i>Visitors</span><span><i style="background:var(--s3)"></i>Volunteers</span></div>
-      <figcaption>Retreat Guru weekly registration report. Visitors = all booked people minus volunteers, so the two always add up (October weeks restated the same way). From Nov 20 the counts come straight from the Retreat Guru data feed. Workers and community members are not counted.</figcaption></figure>
+      <figcaption>Retreat Guru weekly registration report. Visitors = all booked people minus volunteers, so the two always add up (October weeks restated the same way). From Nov 20 the counts come straight from the Retreat Guru data feed; Dec 1 is today's live count. Workers and community members are not counted.</figcaption></figure>
   </div>
   <div class="row">
     <figure class="c4 rv"><h3>Volunteer applications<small>Per month · <span class="thru">Nov 1–14</span><span class="pj"> + projected</span><span class="pjv"> · dash = Nov 14 projection</span></small></h3><div class="cv s"><canvas id="cVolApps"></canvas></div><figcaption>Retreat Guru, program 4253.</figcaption></figure>
@@ -305,22 +305,22 @@ footer .label{color:var(--band-ink-2)}
 
 <!-- ================= ACT III ================= -->
 <section class="act" id="act3"><div class="wrap"><span class="big" aria-hidden="true">III</span>
-  <div class="label">Act III · week of Nov 20–27</div>
+  <div class="label">Act III · daily check Dec 1 + weekly check Nov 27</div>
   <h2>The <em>booking router</em></h2>
-  <p>Every booking runs through Retreat Guru → Zapier → Flodesk. This is how reliably those runs landed in the latest weekly health check (Nov 27).</p>
+  <p>Every booking runs through Retreat Guru → Zapier → Flodesk. This is how reliably those runs landed: today's daily check plus the latest weekly health check (Nov 27).</p>
 </div></section>
 <div class="body"><div class="wrap">
   <div class="kpis" id="routerTiles"></div>
   <div class="row">
     <figure class="c7 rv"><h3>Emails queued for the next 7 days<small>Active router queue at Nov 27, by sequence</small></h3><div class="cv s"><canvas id="cRouter"></canvas></div>
       <figcaption>Zapier agent's weekly health check (Nov 27). Flodesk delivery proof wasn't possible this week (the Flodesk session had expired), so delivered counts return next week. The 8 post-program rows with a blank status are being switched on in a live session.</figcaption></figure>
-    <div class="c5 tw rv"><table><thead><tr><th>Check · Nov 27</th><th>Status</th></tr></thead><tbody id="routerChecks"></tbody></table></div>
+    <div class="c5 tw rv"><table><thead><tr><th>Check</th><th>Status</th></tr></thead><tbody id="routerChecks"></tbody></table></div>
   </div>
 </div></div>
 
 <!-- ================= ACT IV ================= -->
 <section class="act" id="act4"><div class="wrap"><span class="big" aria-hidden="true">IV</span>
-  <div class="label">Act IV · weekly report of Nov 27</div>
+  <div class="label">Act IV · live Retreat Guru, Dec 1</div>
   <h2>The plan, <em>measured weekly</em></h2>
   <p>Programs against last season (live Dec 1), the booking pipeline, the volunteer funnel, and the next 30 days.</p>
 </div></section>
@@ -330,19 +330,19 @@ footer .label{color:var(--band-ink-2)}
     <div class="cv xl"><canvas id="cYoY"></canvas></div>
     <figcaption>Retreat Guru API via the Command Center, Dec 1. Once a program starts, its count is final and is compared with last season's final. November Breathwork: final 7 and November Tipi Ceremony: final 42 (vs 33 last season), both confirmed. Late November Body Cleanse started Nov 28 with 3 (Retreat Guru); Transformation Cycle started Nov 25 with no sign-ups in Retreat Guru.</figcaption></figure>
   <div class="row">
-    <figure class="c6 rv"><h3>Turn pending into paid<small>540 open booking records, Nov 27</small></h3>
+    <figure class="c6 rv"><h3>Turn pending into paid<small>561 open booking records this season, Dec 1</small></h3>
       <div class="prop" id="propStatus" role="img" aria-label="Booking status, Nov 13"></div><div class="legend" id="propLegend"></div>
-      <div class="kpis k2"><div class="kpi"><span class="v num up">203</span><span class="d">paid booking records</span></div><div class="kpi"><span class="v num">151</span><span class="d">still pending: the email team's list to chase</span></div></div>
-      <figcaption>Retreat Guru weekly registration report. From Nov 27 these are main registrations only (package sub-records no longer counted twice), so there's no week-on-week change this time.</figcaption></figure>
-    <figure class="c6 rv"><h3>Volunteer funnel<small>Season to date, Nov 27</small></h3>
+      <div class="kpis k2"><div class="kpi"><span class="v num up">214</span><span class="d">paid booking records (203 on Nov 27)</span></div><div class="kpi"><span class="v num">150</span><span class="d">still pending: the email team's list to chase</span></div></div>
+      <figcaption>Retreat Guru API via the Command Center, Dec 1: main registrations for the 2026-27 season (package sub-records counted once).</figcaption></figure>
+    <figure class="c6 rv"><h3>Volunteer funnel<small>Season to date, Dec 1</small></h3>
       <div class="funnel" id="funnel"></div>
-      <figcaption>Retreat Guru. <span id="volNov">67</span> new applications in November (the Nov 14 pace projected ~56). Applications cover every pipeline status.</figcaption></figure>
+      <figcaption>Retreat Guru. <span id="volNov">67</span> new applications in November (the Nov 14 pace projected ~56). Applications cover every pipeline status. Live Retreat Guru, Dec 1.</figcaption></figure>
   </div>
   <div class="next rv"><h3>Next 30 days<small>Dec 1 → Dec 31</small></h3><div class="nextgrid" id="next30"></div></div>
 </div></div>
 
 <footer><div class="wrap"><div class="label">Sources</div>
-  <div>Live from the PachaMama Command Center: GA4, Google Search Console, Retreat Guru, Google Ads, Meta (via the Meta agent's daily run). Weekly figures: the Retreat Guru weekly registration report and the Zapier agent's weekly email health check. The Nov 14 projection = Nov 1–14 total ÷ 14 × 30, from the mid-month refresh published Nov 15. Retreat Guru marketplace rating: Dec 1, 2026.</div>
+  <div>Live from the PachaMama Command Center: GA4, Google Search Console, Retreat Guru, Google Ads, Meta (via the Meta agent's daily run). Booking, program and volunteer counts: Retreat Guru API, live Dec 1. Router: the cockpit's daily check and the Zapier agent's weekly health check (Nov 27). The Nov 14 projection = Nov 1–14 total ÷ 14 × 30, from the mid-month refresh published Nov 15. Retreat Guru marketplace rating: Dec 1, 2026.</div>
   <div>Prepared by Kayel Rion · PachaMama Eco Village · <a href="/2026-10/" style="color:var(--band-ink)">October 2026 report</a></div>
 </div></footer>
 
@@ -360,25 +360,26 @@ const FEED='https://calm-rugelach-b0c748.netlify.app/api/report/public';
 
 /* ---- weekly figures not in the live feed (Retreat Guru weekly report + Zapier health check). Update each Friday. ---- */
 const WEEKLY={
-  asOf:'Nov 27',
-  people:[['Oct 2',58,30],['Oct 9',65,30],['Oct 16',76,34],['Oct 23',94,36],['Oct 30',108,44],['Nov 6',109,47],['Nov 13',125,49],['Nov 20',136,52],['Nov 27',152,56]],   // [week, visitors, volunteers]; Oct weeks restated with the 11-13 rule (visitors = total − volunteers); Nov 20 recounted from the RG feed
-  status:[['Paid',203,'--s3'],['Pending',151,'--s1'],['Pay on arrival',70,'--gold'],['Reserved',57,'--s2'],['Checked in',39,'--sage'],['Checked out',20,'--base']],
+  asOf:'Dec 1',
+  people:[['Oct 2',58,30],['Oct 9',65,30],['Oct 16',76,34],['Oct 23',94,36],['Oct 30',108,44],['Nov 6',109,47],['Nov 13',125,49],['Nov 20',136,52],['Nov 27',152,56],['Dec 1',160,58]],   // Dec 1 = live Retreat Guru API (cockpit sync 08:45 CR)
+    // [week, visitors, volunteers]; Oct weeks restated with the 11-13 rule (visitors = total − volunteers); Nov 20 recounted from the RG feed
+  status:[['Paid',214,'--s3'],['Pending',150,'--s1'],['Pay on arrival',71,'--gold'],['Reserved',58,'--s2'],['Checked in',42,'--sage'],['Checked out',26,'--base']],   // live RG API, season 2026-27, Dec 1
   yoy:[ // [program, now, same date last season, last season final, started?] · live Retreat Guru API (cockpit sync Dec 1, 08:45 CR) vs baseline_2025-26_by_cutoff.csv at 2025-12-01; finals of started programs = confirmed counts
    ['Early Nov Body Cleanse',9,12,12,1],['Nov Breathwork Training',7,16,16,1],['Nov Tipi Ceremony',42,0,33,1],['Transformation Cycle',0,7,7,1],['Late Nov Body Cleanse',3,9,9,1],
    ['Dec Silent + Vipassana + Who Is In',28,22,61,0],['Jan Body Cleanse',7,16,30,0],['Jan 5 Days to Live and Die',3,2,19,0],['Jan Restorative YTT',3,0,5,0],
    ['Red Temple L1',4,2,20,0],['Feb Silence-Music-Prayer',3,2,20,0],['Feb Silent Retreat',6,2,34,0],['Volunteer Exchange',58,55,103,0]],
-  funnel:[['Volunteer applications (season)',217,''],['Booked as volunteers',56,'real']],
-  router:{tiles:[['77/77','morning intake matched to Retreat Guru','up'],['12/12','Zaps switched on (9 core + 3 arrival/deposit)','up'],['0','Zap errors Nov 20–27','up'],['8','paid guests still missing their post-program email','bad']],
+  funnel:[['Volunteer applications (season)',225,''],['Booked as volunteers',58,'real']],
+  router:{tiles:[['5/5','bookings from Nov 30 landed in the router (daily check, Dec 1)','up'],['12/12','Zaps switched on (9 core + 3 arrival/deposit)','up'],['0','Zap errors Nov 20–27','up'],['8','paid guests still missing their post-program email','bad']],
     sends:[['Orientation',0],['Pre-arrival',6],['Post-program',8]],
-    checks:[['Morning intake match','77/77','good'],['Zaps on','12/12','good'],['Errors Nov 20–27','none','good'],['Missed post-program emails','8 (blank Flow Status rows)','bad'],['Flodesk delivery proof','not checked (session expired)','warn'],['Zapier tasks','483 / 2,000 · reset Nov 24','good']]},
+    checks:[['Daily check · Nov 30 bookings','5/5 landed','good'],['Morning intake match, Nov 20–27','77/77','good'],['Zaps on','12/12','good'],['Errors Nov 20–27','none','good'],['Missed post-program emails','8 (blank Flow Status rows)','bad'],['Flodesk delivery proof','not checked (session expired)','warn'],['Zapier tasks','483 / 2,000 · reset Nov 24','good']]},
   next30:[
    ['Switch on the 8 blank router rows','8 paid guests never got their post-program email; Claude does it in a live session','Rion OK → Claude'],
-   ['Silent Dec: early bird closes Dec 9, ads end Dec 12','28 signed up vs 19 at this point last year; early-bird copy must come off on time','Rion'],
-   ['Body Cleanse January to $40/day from Dec 10','7 signed up vs 13 last year: the program furthest behind. Push to Dec 20','Rion'],
+   ['Silent Dec: early bird closes Dec 9, ads end Dec 12','28 signed up vs 22 at this point last year; early-bird copy must come off on time','Rion'],
+   ['Body Cleanse January to $40/day from Dec 10','7 signed up vs 16 at this point last year: the program furthest behind. Push to Dec 20','Rion'],
    ['Google review, Fri Dec 11','Retreats at $30/day, Visit PachaMama $40, Volunteer $10; still on Maximize Clicks','Rion + Claude'],
    ['Review drive: past 4.61','4.59 now; a handful of 5-star reviews puts us inside the competitor band','Ren'],
    ['Kiara & Gaston on site Dec 10–22','Shot list from the photographer season plan','Rion'],
-   ['Chase pending → paid','151 pending booking records','Email team'],
+   ['Chase pending → paid','150 pending booking records','Email team'],
    ['Guest Desk rulebook: deposits, volunteer price, minimum stay','One answer for every guest question','Rion + Romina']]
 };
 /* ---- the Nov 14 mid-month refresh (published Nov 15): month-to-date Nov 1–14. Projection = value ÷ 14 × 30. ---- */
