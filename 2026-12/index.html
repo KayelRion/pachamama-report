@@ -260,7 +260,7 @@ footer .label{color:var(--band-ink-2)}
       <figcaption>Meta Business Suite → Insights → Messaging. <span id="msgPending"></span></figcaption></figure>
     <figure class="c6 rv"><h3>Ad spend by month<small>Google + Meta, USD · <span class="thru">Dec 1–14</span></small></h3><div class="cv"><canvas id="cSpend"></canvas></div>
       <div class="legend"><span><i style="background:var(--s2)"></i>Google</span><span><i style="background:var(--s3)"></i>Meta</span></div>
-      <figcaption>Google Ads and Meta Ads Manager. Meta reports 0 website purchases so far: it can't see bookings yet, so this is spend, not return.</figcaption></figure>
+      <figcaption>Google Ads and Meta Ads Manager; months where both totals are in (the cockpit's spend tracking starts in November). Meta reports 0 website purchases so far: it can't see bookings yet, so this is spend, not return.</figcaption></figure>
   </div>
   <div class="row">
     <figure class="c4 rv"><h3>Volunteer applications<small>Per month · <span class="thru">Dec 1–14</span><span class="pj"> + projected</span><span class="pjv"></span></small></h3><div class="cv s"><canvas id="cVolApps"></canvas></div><figcaption>Retreat Guru, program 4253.</figcaption></figure>
@@ -408,8 +408,8 @@ const S={ig:{l:[],v:[]},fol:{l:[],v:[]},msg:{l:[],v:[]},vol:{l:[],v:[]},inq:{l:[
 monthly('cIgViews',S.ig,'--s3','views',{big:1,key:'igViews'});monthly('cFollows',S.fol,'--s3','new follows',{key:'igFollows'});monthly('cMsgs',S.msg,'--s2','conversations',{thin:30,key:'conversations'});
 monthly('cVolApps',S.vol,'--s3','applications',{key:'volunteerApps'});monthly('cInq',S.inq,'--s2','inquiries',{key:'inquiries'});monthly('cBook',S.book,'--s1','bookings',{key:'bookings'});
 
-let CPA=null;
-mk.cCpa=()=>{const o=base();o.scales.y.ticks.callback=v=>'$'+v;o.plugins.tooltip.callbacks.label=i=>' $'+i.raw+' per sign-up';const l=CPA_HIST.l.slice(),v=CPA_HIST.v.slice();if(CPA){l.push(rng());v.push(CPA)}
+let CPA=null;const CPA_FED=[];   /* full months from the feed with Google + Meta spend and program sign-ups */
+mk.cCpa=()=>{const o=base();o.scales.y.ticks.callback=v=>'$'+v;o.plugins.tooltip.callbacks.label=i=>' $'+i.raw+' per sign-up';const l=CPA_HIST.l.slice(),v=CPA_HIST.v.slice();CPA_FED.forEach(x=>{l.push(x[0]);v.push(x[1])});if(CPA){l.push(rng());v.push(CPA)}
   const c=css('--s1');return {type:'bar',data:{labels:l,datasets:[bar(l.map((_,i)=>i===l.length-1&&CPA?c:c+'99'),v)]},options:o}};
 
 let BR=null;
@@ -474,7 +474,6 @@ function tiles(D,P){const el=document.getElementById('tiles');el.innerHTML='';
   if(D.inquiries!=null)t(fmt(D.inquiries),'inquiries, '+r+pace(D.inquiries,P.inquiries,null,'inquiries'));
   if(D.bookings!=null)t(fmt(D.bookings),'bookings made, '+r+pace(D.bookings,P.bookings,null,'bookings'));
   if(D.igFollows!=null)t('+'+fmt(D.igFollows),'new Instagram follows, '+r+(partial()?' · on pace for ~'+fmt(proj(D.igFollows)):'')+(D.igFollowers?' · '+fmt(D.igFollowers)+' followers':''),'up');
-  if(D.programRegs!=null)t(fmt(D.programRegs),'program sign-ups, '+r+pace(D.programRegs,P.programRegs));
 }
 
 /* ---- daily panels (same maths as the cockpit) ---- */
@@ -485,7 +484,7 @@ function odLine(days,vals,{H=260,W=460,avg,ref,marker,label='Organic search sess
   const x=i=>L+(i/(n-1))*(W-L-8),y=v=>(H-B)-(v/max)*(H-B-6);
   const step=Math.pow(10,Math.floor(Math.log10(max)))/(max/Math.pow(10,Math.floor(Math.log10(max)))>5?0.5:1)/2;
   let g='';for(let v=0;v<=max;v+=step)g+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+3.5}" text-anchor="end">${Math.round(v)}</text>`;
-  days.forEach((d,i)=>{if(d.endsWith('-01')||i===n-1)g+=`<text x="${x(i)}" y="${H-5}" text-anchor="${i===n-1?'end':'middle'}">${odLabel(d)}</text>`});
+  days.forEach((d,i)=>{if((d.endsWith('-01')&&i<n-6)||i===n-1)g+=`<text x="${x(i)}" y="${H-5}" text-anchor="${i===n-1?'end':'middle'}">${odLabel(d)}</text>`});
   if(marker){const i=days.indexOf(marker.date);if(i>=0)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="4" y2="${H-B}" stroke="var(--s1)" stroke-dasharray="4 4"/><text x="${x(i)+6}" y="14" style="fill:var(--s1)">${marker.text}</text>`}
   const segs=[];let cur=[];vals.forEach((v,i)=>{if(v==null){if(cur.length)segs.push(cur);cur=[]}else cur.push(i)});if(cur.length)segs.push(cur);
   let lines='';segs.forEach(s=>{const pts=s.map(i=>`${x(i)},${y(vals[i])}`).join(' ');lines+=`<polygon points="${x(s[0])},${H-B} ${pts} ${x(s[s.length-1])},${H-B}" fill="color-mix(in srgb,var(--s3) 14%,transparent)"/><polyline points="${pts}" fill="none" stroke="var(--s3)" stroke-width="2.2"/>`});
@@ -537,8 +536,9 @@ function applyNewsletter(nl){
   if(D&&D.openPct!=null&&D.clickPct!=null){const un=nl.unengaged&&nl.unengaged.pct!=null?nl.unengaged.pct:null;
     setT('nlRead','December\'s '+D.sends+' newsletter'+(D.sends>1?'s':'')+' averaged '+pc1(D.openPct)+' opens and '+pc1(D.clickPct)+' clicks'+(P&&P.clickPct!=null?(D.clickPct>P.clickPct?', up from ':D.clickPct<P.clickPct?', down from ':', level with ')+pc1(P.clickPct)+' clicks in '+FULLM[+prev.slice(5,7)-1]:'')+'.'
       +(un!=null?' '+pc1(un)+' of the list is unengaged, which drags every average down: the engaged interest segments':''))}
-  else setT('nlRead','No December newsletter numbers in the Flodesk stats yet ("—" below).');
+  else setT('nlRead','No December newsletter in the Flodesk stats yet (stats through '+(nl.collectedAt?d(nl.collectedAt.slice(0,10)):'—')+'). List health below; the open and click chart keeps every month.');
   tilesNl(D,P,nl,prev);
+  const none=!D||!D.sends;document.querySelectorAll('#nlTiles .kpi').forEach((k,i)=>{if(none&&i<3)k.remove()});const tw=document.getElementById('nlTable');if(tw)tw.closest('.row').style.display=none?'none':'';
   const tb=document.getElementById('nlTable');
   if(D&&D.emails&&D.emails.length){tb.innerHTML='';D.emails.forEach(e=>{const tr=document.createElement('tr');const cells=[e.name,d(e.sent),e.recipients!=null?fmt(e.recipients):'—',e.opens!=null?fmt(e.opens):'—',pc1(e.openPct),e.clicks!=null?fmt(e.clicks):'—',pc1(e.clickPct)];
     cells.forEach((v,i)=>{const td=document.createElement('td');if(i)td.className='r';td.textContent=v;tr.appendChild(td)});tb.appendChild(tr)})}
@@ -565,7 +565,7 @@ function applyFeed(f){
     const el=document.getElementById('tiles');if(el)el.innerHTML='';
     const yms=Object.keys(mo).filter(y=>y<PAGE).sort(),put=(s,key,from)=>yms.forEach(y=>{if((!from||y>=from)&&mo[y][key]!=null){s.l.push(y);s.v.push(mo[y][key])}});
     put(S.ig,'igViews','2025-08');put(S.fol,'igFollows');put(S.msg,'conversations');put(S.vol,'volunteerApps');put(S.inq,'inquiries');put(S.book,'bookings','2026-10');
-    yms.filter(y=>y>='2026-08').forEach(y=>{if(mo[y].gSpend!=null||mo[y].mSpend!=null){SP.l.push(y);SP.g.push(mo[y].gSpend??null);SP.m.push(mo[y].mSpend??null)}});
+    yms.filter(y=>y>='2026-08').forEach(y=>{if(mo[y].gSpend!=null&&mo[y].mSpend!=null){SP.l.push(y);SP.g.push(mo[y].gSpend);SP.m.push(mo[y].mSpend)}});
     if(P.igFollowers!=null)setT('followersNow',fmt(P.igFollowers)+' (end of November)');
     applyContext(f.context,mo,f.metrics||[]);buildAll();return}
   const yms=Object.keys(mo).filter(y=>y<=PAGE).sort();
@@ -578,9 +578,10 @@ function applyFeed(f){
   const put=(s,key,from)=>yms.forEach(y=>{if((!from||y>=from)&&mo[y][key]!=null){s.l.push(y);s.v.push(mo[y][key])}});
   put(S.ig,'igViews','2025-08');put(S.fol,'igFollows');put(S.msg,'conversations');put(S.vol,'volunteerApps');put(S.inq,'inquiries');put(S.book,'bookings','2026-10');
   if(!partial())setT('brandCap','Google Search Console. Bars: November vs the full December.');
-  yms.filter(y=>y>='2026-08').forEach(y=>{if(mo[y].gSpend!=null||mo[y].mSpend!=null){SP.l.push(y);SP.g.push(mo[y].gSpend??null);SP.m.push(mo[y].mSpend??null)}});
+  yms.filter(y=>y>='2026-08').forEach(y=>{if(mo[y].gSpend!=null&&mo[y].mSpend!=null){SP.l.push(y);SP.g.push(mo[y].gSpend);SP.m.push(mo[y].mSpend)}});
+  yms.filter(y=>y>='2026-11'&&y<PAGE).forEach(y=>{const m=mo[y];if(m.programRegs&&m.gSpend!=null&&m.mSpend!=null)CPA_FED.push([FULLM[+y.slice(5,7)-1],Math.round((m.gSpend+m.mSpend)/m.programRegs)])});
   if(D.programRegs&&(partial()?(D.gSpend!=null||D.mSpend!=null):(D.gSpend!=null&&D.mSpend!=null))){CPA=Math.round(((D.gSpend||0)+(D.mSpend||0))/D.programRegs);
-    setT('cpaNote',rng()+': $'+fmt((D.gSpend||0)+(D.mSpend||0))+' spend ÷ '+D.programRegs+' program sign-ups.')}
+    setT('cpaNote',rng()+': $'+fmt((D.gSpend||0)+(D.mSpend||0))+' spend ÷ '+D.programRegs+' program sign-ups'+(partial()?' (on pace for ~'+fmt(proj(D.programRegs))+' this month'+(P.programRegs!=null?', '+PMON+' '+fmt(P.programRegs):'')+')':'')+'.')}
   if(D.brandClicks!=null&&P.brandClicks!=null){BR={oct:P.brandClicks,nov:D.brandClicks};setT('kBrandNov',fmt(D.brandClicks));setT('kBrandNovD','brand clicks, '+rng()+(partial()?' · on pace for ~'+fmt(proj(D.brandClicks)):'')+' ('+PMON+' '+fmt(P.brandClicks)+')')}
   if(D.igFollowers!=null)setT('followersNow',fmt(D.igFollowers));
   tiles(D,P);applyContext(f.context,f.months||{},f.metrics||[]);buildAll();
