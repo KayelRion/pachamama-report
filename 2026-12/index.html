@@ -557,7 +557,17 @@ function tilesNl(D,P,nl,prev){const el=document.getElementById('nlTiles');if(!el
   t(L.unsubs30!=null?fmt(L.unsubs30):'—','unsubscribes, last 30 days');
   t(U.pct!=null?pc1(U.pct):'—','of the list unengaged'+(U.subscribers!=null?' ('+fmt(U.subscribers)+' subscribers)':''),'dn')}
 function applyFeed(f){
-  const mo=f.months||{},D=mo[PAGE];if(!D)return;const P=mo[PREV]||{};
+  const mo=f.months||{},D=mo[PAGE];const P=mo[PREV]||{};
+  if(!D){   /* December not published yet: keep the history charts, the email and market sections; say so plainly */
+    document.getElementById('partBar').classList.remove('gone');setT('partRange','December numbers not published yet');
+    setT('partNote','The charts below show every month up to November. December\'s numbers appear here as soon as they are published in the Command Center; the guest email and market sections (Acts III and IV) are already live.');
+    document.querySelectorAll('.thru').forEach(e=>e.textContent='through November');document.body.classList.add('full');
+    const el=document.getElementById('tiles');if(el)el.innerHTML='';
+    const yms=Object.keys(mo).filter(y=>y<PAGE).sort(),put=(s,key,from)=>yms.forEach(y=>{if((!from||y>=from)&&mo[y][key]!=null){s.l.push(y);s.v.push(mo[y][key])}});
+    put(S.ig,'igViews','2025-08');put(S.fol,'igFollows');put(S.msg,'conversations');put(S.vol,'volunteerApps');put(S.inq,'inquiries');put(S.book,'bookings','2026-10');
+    yms.filter(y=>y>='2026-08').forEach(y=>{if(mo[y].gSpend!=null||mo[y].mSpend!=null){SP.l.push(y);SP.g.push(mo[y].gSpend??null);SP.m.push(mo[y].mSpend??null)}});
+    if(P.igFollowers!=null)setT('followersNow',fmt(P.igFollowers)+' (end of November)');
+    applyContext(f.context,mo,f.metrics||[]);buildAll();return}
   const yms=Object.keys(mo).filter(y=>y<=PAGE).sort();
   if(f.publishedAt){const pub=new Date(new Date(f.publishedAt).getTime()-6*36e5);const t=new Date(Date.UTC(pub.getUTCFullYear(),pub.getUTCMonth(),pub.getUTCDate()-1));
     const tym=t.toISOString().slice(0,7);DAYS=dim(PAGE);ELAPSED=tym===PAGE?t.getUTCDate():tym>PAGE?DAYS:DAYS;THRU=t;
