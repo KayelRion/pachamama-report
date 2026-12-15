@@ -205,7 +205,7 @@ footer .label{color:var(--band-ink-2)}
 
 <header class="hero" id="top">
   <div class="wrap">
-    <nav class="months" aria-label="Report pages"><a href="/2026-10/">October 2026</a><a href="/2026-11/">November 2026</a><a href="/context/" class="on" aria-current="page">Context</a></nav>
+    <nav class="months" aria-label="Report pages"><a href="/2026-10/">October 2026</a><a href="/2026-11/">November 2026</a><a href="/2026-12/">December 2026</a><a href="/context/" class="on" aria-current="page">Context</a></nav>
     <div class="label">PachaMama Eco Village · Marketing &amp; Sales · Context</div>
     <h1>Context <em>the world around us</em></h1>
     <div class="sub"><span>Prepared by Kayel Rion</span><span>News updated <span id="newsUpdated">Dec 10, 2026</span></span><span>Charts: Oct 30, 2026 baseline unless marked live</span></div>
@@ -524,31 +524,39 @@ function applyFeed(f){
 /* the cockpit's two website panels, same data (feed.gaLive) and same chart maths (Rion 11-02) */
 const odLabel=d=>new Date(d+'T12:00').toLocaleDateString('en-US',{month:'short',day:'numeric'});
 function odLine(days,vals,{H=260,W=460,avg,ref,marker,label='Organic search sessions per day'}={}){
-  const L=34,B=22,n=vals.length,max=Math.max(1,...vals,ref?ref.v:0)*1.1;
+  /* null = a day left out of the numbers (GA4_EXCLUDE, e.g. CookieYes Dec 8–11): drawn as a gap, never as a drop to zero */
+  const L=34,B=22,n=vals.length,real=vals.filter(v=>v!=null),max=Math.max(1,...real,ref?ref.v:0)*1.1;
   const x=i=>L+(i/(n-1))*(W-L-8),y=v=>(H-B)-(v/max)*(H-B-6);
   const step=Math.pow(10,Math.floor(Math.log10(max)))/(max/Math.pow(10,Math.floor(Math.log10(max)))>5?0.5:1)/2;
   let g='';for(let v=0;v<=max;v+=step)g+=`<line x1="${L}" x2="${W}" y1="${y(v)}" y2="${y(v)}" stroke="var(--rule)"/><text x="${L-6}" y="${y(v)+3.5}" text-anchor="end">${Math.round(v)}</text>`;
   days.forEach((d,i)=>{if(d.endsWith('-01')||i===n-1)g+=`<text x="${x(i)}" y="${H-5}" text-anchor="${i===n-1?'end':'middle'}">${odLabel(d)}</text>`});
   if(marker){const i=days.indexOf(marker.date);if(i>=0)g+=`<line x1="${x(i)}" x2="${x(i)}" y1="4" y2="${H-B}" stroke="var(--s1)" stroke-dasharray="4 4"/><text x="${x(i)+6}" y="14" style="fill:var(--s1)">${marker.text}</text>`}
-  const pts=vals.map((v,i)=>`${x(i)},${y(v)}`).join(' '),area=`${x(0)},${H-B} ${pts} ${x(n-1)},${H-B}`;
+  const segs=[];let cur=[];vals.forEach((v,i)=>{if(v==null){if(cur.length)segs.push(cur);cur=[]}else cur.push(i)});if(cur.length)segs.push(cur);
+  let lines='';segs.forEach(s=>{const pts=s.map(i=>`${x(i)},${y(vals[i])}`).join(' ');lines+=`<polygon points="${x(s[0])},${H-B} ${pts} ${x(s[s.length-1])},${H-B}" fill="color-mix(in srgb,var(--s3) 14%,transparent)"/><polyline points="${pts}" fill="none" stroke="var(--s3)" stroke-width="2.2"/>`});
+  vals.forEach((v,i)=>{if(v==null&&(i===0||vals[i-1]!=null)){let j=i;while(j+1<n&&vals[j+1]==null)j++;g+=`<rect x="${x(i)-3}" y="4" width="${x(j)-x(i)+6}" height="${H-B-4}" fill="color-mix(in srgb,var(--ink-3) 10%,transparent)"/><text x="${(x(i)+x(j))/2}" y="${H-B-8}" text-anchor="middle" style="font-size:10px">left out</text>`}});
   let a='';if(avg){const ap=avg.map((v,i)=>v==null?null:`${x(i)},${y(v)}`).filter(Boolean).join(' ');a=`<polyline points="${ap}" fill="none" stroke="var(--base)" stroke-width="2" stroke-dasharray="5 4"/>`}
   if(ref)g+=`<line x1="${L}" x2="${W}" y1="${y(ref.v)}" y2="${y(ref.v)}" stroke="var(--s1)" stroke-width="1.5" stroke-dasharray="6 5"/><text x="${W-4}" y="${y(ref.v)-6}" text-anchor="end" style="fill:var(--s1)">${ref.text}</text>`;
-  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${label}">${g}<polygon points="${area}" fill="color-mix(in srgb,var(--s3) 14%,transparent)"/><polyline points="${pts}" fill="none" stroke="var(--s3)" stroke-width="2.2"/>${a}<circle cx="${x(n-1)}" cy="${y(vals[n-1])}" r="4" fill="var(--s3)"/></svg>`;
+  let li=n-1;while(li>0&&vals[li]==null)li--;
+  return `<svg viewBox="0 0 ${W} ${H}" width="100%" role="img" aria-label="${label}">${g}${lines}${a}<circle cx="${x(li)}" cy="${y(vals[li])}" r="4" fill="var(--s3)"/></svg>`;
 }
+/* 7-day averages over the days that count (nulls = left-out days are skipped) */
+const avgOf=a=>{const r=a.filter(v=>v!=null);return r.length?Math.round(r.reduce((s,v)=>s+v,0)/r.length):null};
+const roll7=a=>a.map((_,i)=>i<6?null:avgOf(a.slice(i-6,i+1)));
+const lastReal=a=>{let i=a.length-1;while(i>0&&a[i]==null)i--;return i};
 function applyUsers(o){
   if(!o||!o.users||!o.users.length||!document.getElementById('udChart'))return;
-  const u=o.users,n=u.length,avg=Math.round(u.slice(-7).reduce((a,b)=>a+b,0)/7),vs=Math.round((avg/150-1)*100);
-  setT('udLast',String(u[n-1]));setT('udLastL',odLabel(o.days[n-1]));setT('ud7',String(avg));setT('udVs',(vs>=0?'+':'')+vs+'%');
-  const roll=u.map((_,i)=>i<6?null:Math.round(u.slice(i-6,i+1).reduce((a,b)=>a+b,0)/7));
+  const u=o.users,n=u.length,avg=avgOf(u.slice(-7)),vs=Math.round((avg/150-1)*100);
+  setT('udLast',String(u[lastReal(u)]));setT('udLastL',odLabel(o.days[lastReal(u)]));setT('ud7',String(avg));setT('udVs',(vs>=0?'+':'')+vs+'%');
+  const roll=roll7(u);
   document.getElementById('udChart').innerHTML=odLine(o.days,u,{H:240,W:1000,avg:roll,marker:{date:'2026-08-17',text:'Campaigns + posting rhythm on'},label:'Daily website users'});
   if(o.updatedAt){const m=(Date.now()-new Date(o.updatedAt))/6e4;const e=document.getElementById('udSrc');e.innerHTML='GA4 · total users by day'+(o.active!=null?' · <b style="color:var(--s3)">'+o.active+' on the site now</b>':'')+' · updated '+(m<60?Math.max(1,Math.round(m))+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago')}
 }
 function applyOrganic(o){
   if(!o||!o.organic||!o.organic.length)return;
-  const org=o.organic,n=org.length,a7=Math.round(org.slice(-7).reduce((s,v)=>s+v,0)/7);
+  const org=o.organic,n=org.length,a7=avgOf(org.slice(-7));
   setT('odLast',String(org[n-1]));setT('odLastL',odLabel(o.days[n-1]));setT('od7',String(a7));setT('odVs',Math.round(a7/220*100)+'% of pre-drop');
   if(o.brand28!=null){setT('odBrand',fmt(o.brand28));setT('odBrandL',o.brandPrev28?`brand clicks · 28d · ${o.brand28>=o.brandPrev28?'▲':'▼'} ${Math.abs(Math.round((o.brand28/o.brandPrev28-1)*100))}% vs prior 28d`:'brand-name clicks · 28d')}
-  const roll=org.map((_,i)=>i<6?null:Math.round(org.slice(i-6,i+1).reduce((s,v)=>s+v,0)/7));
+  const roll=roll7(org);
   document.getElementById('odChart').innerHTML=odLine(o.days,org,{avg:roll,ref:{v:220,text:'before Mar 2025 · ~220/day'}});
   if(o.updatedAt){const m=(Date.now()-new Date(o.updatedAt))/6e4;setT('odSrc','GA4 · updated '+(m<60?Math.max(1,Math.round(m))+' min ago':m<2880?Math.round(m/60)+' h ago':Math.round(m/1440)+' days ago')+(o.through?' · brand clicks through '+odLabel(o.through):''))}
 }
