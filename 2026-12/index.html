@@ -339,7 +339,7 @@ footer .label{color:var(--band-ink-2)}
   </div>
   <div class="row">
     <div class="c12 tw rv"><table><thead><tr><th>Month by month</th><th class="r">Guest inquiries</th><th class="r">Median first reply</th><th class="r">Answered in 24 h</th><th class="r">No email reply</th><th class="r">Went on to book</th></tr></thead><tbody id="emMonths"></tbody></table>
-      <p style="font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);margin:10px 0 0">Reply speed and booking rates are measured month by month from December on (help desk from late December); earlier months carry the inquiry count only. "—" = not measured for that month.</p></div>
+      <p style="font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);margin:10px 0 0">Each month = guest inquiries that started that month, from the Command Center's info@ audit (a reply is the first email info@ sent the guest afterwards, in any thread). "No email reply" counts inquiries over 3 days old. The latest months have had less time to turn into bookings, so their booking rate is still rising. Last year's December is Dec 1–15, to match.</p></div>
   </div>
 </div></div>
 
@@ -450,7 +450,7 @@ function applyContext(cx,months,metrics){CX=cx||null;const e=cx&&cx.email,m=cx&&
   const tb2=document.getElementById('emMonths');tb2.innerHTML='';
   Object.keys(months).filter(y=>y<=PAGE&&keys.some(k=>months[y][k]!=null)).sort().reverse().forEach(y=>{const r=months[y],tr=document.createElement('tr');
     const f=k=>r[k]==null?'—':k==='emailReplyH'?(+r[k]).toFixed(1)+' h':unit[k]==='%'?(+r[k]).toFixed(1).replace(/\.0$/,'')+'%':fmt(r[k]);
-    tr.innerHTML='<td>'+FULLM[+y.slice(5,7)-1]+' '+y.slice(0,4)+(y===PAGE&&partial()?' ('+rng()+')':'')+'</td>'+keys.map(k=>'<td class="r">'+f(k)+'</td>').join('');tb2.appendChild(tr)});
+    tr.innerHTML='<td>'+FULLM[+y.slice(5,7)-1]+' '+y.slice(0,4)+(y===PAGE&&partial()?' ('+rng()+')':y==='2025-12'?' (Dec 1–15)':'')+'</td>'+keys.map(k=>'<td class="r">'+f(k)+'</td>').join('');tb2.appendChild(tr)});
   if(!tb2.children.length)tb2.innerHTML='<tr><td colspan="6" style="color:var(--ink-3)">—</td></tr>';
   if(m){if(m.note)setT('mkRead',m.note);
     if(m.airfares){setT('afSrc','Source: '+m.airfares.source);mk.cAir=lineChart(m.airfares.points,'--s1','%',{zero:true})}
