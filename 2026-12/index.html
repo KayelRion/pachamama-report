@@ -339,21 +339,24 @@ footer .label{color:var(--band-ink-2)}
   </div>
   <div class="row">
     <div class="c12 tw rv"><table><thead><tr><th>Month by month</th><th class="r">Guest inquiries</th><th class="r">Median first reply</th><th class="r">Answered in 24 h</th><th class="r">No email reply</th><th class="r">Went on to book</th></tr></thead><tbody id="emMonths"></tbody></table>
-      <p style="font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);margin:10px 0 0">Reply speed and booking rates are measured month by month from December on (help desk from late December); earlier months carry the inquiry count only. "—" = not measured for that month.</p></div>
+      <p style="font-family:var(--f-ui);font-size:12.5px;color:var(--ink-3);margin:10px 0 0">Each month = guest inquiries that started that month, from the Command Center's info@ audit (a reply is the first email info@ sent the guest afterwards, in any thread). "No email reply" counts inquiries over 3 days old. The latest months have had less time to turn into bookings, so their booking rate is still rising. Last year's December is Dec 1–15, to match.</p></div>
   </div>
 </div></div>
 
 <!-- ================= ACT IV ================= -->
 <section class="act" id="act4"><div class="wrap"><span class="big" aria-hidden="true">IV</span>
-  <div class="label">Act IV · six months</div>
+  <div class="label">Act IV · since January 2022</div>
   <h2>The market <em>our guests book in</em></h2>
-  <p id="mkRead">What it costs our US guests to fly, and how they feel about spending.</p>
+  <p id="mkRead">What it costs our US guests to fly, how they feel about spending, and what a dollar buys here.</p>
 </div></section>
 <div class="body"><div class="wrap"><div class="row">
   <figure class="c6 rv"><h3 id="afTitle">US airfares vs a year earlier<small>CPI airline fares, % change on a year earlier</small></h3><div class="cv"><canvas id="cAir"></canvas></div>
     <figcaption id="afSrc"></figcaption></figure>
   <figure class="c6 rv"><h3 id="snTitle">US consumer sentiment<small>University of Michigan index</small></h3><div class="cv"><canvas id="cSent"></canvas></div>
     <figcaption id="snSrc"></figcaption></figure>
+</div><div class="row">
+  <figure class="c12 rv"><h3>Each dollar buys fewer colones<small>Colones per US dollar, monthly average · we earn in dollars and pay in colones</small></h3><div class="cv"><canvas id="cFx"></canvas></div>
+    <figcaption id="fxSrc"></figcaption></figure>
 </div></div></div>
 
 <footer><div class="wrap"><div class="label">Sources</div>
@@ -432,8 +435,9 @@ mk.cEmMonth=()=>{const e=CX&&CX.email;if(!e||!e.byMonth)return null;const o=base
   return {type:'bar',data:{labels:e.byMonth.map(r=>r.month),datasets:[bar(css('--base'),e.byMonth.map(r=>r.y2025),{maxBarThickness:34}),bar(css('--s2'),e.byMonth.map(r=>r.y2026),{maxBarThickness:34})]},options:o}};
 const lineChart=(pts,colorVar,unit,opt)=>()=>{if(!pts||!pts.length)return null;const o=base();o.scales.x.stacked=false;o.scales.y.stacked=false;o.scales.y.beginAtZero=!!opt.zero;
   if(opt.min!=null)o.scales.y.suggestedMin=opt.min;o.scales.y.ticks.callback=v=>v+unit;
-  o.plugins.tooltip.callbacks.label=i=>{const p=pts[i.dataIndex];return p[1]==null?' '+(p[2]||'no figure'):' '+p[1]+unit+(p[2]?' ('+p[2]+')':'')};
-  const c=css(colorVar);return {type:'line',data:{labels:pts.map(p=>ym(p[0])),datasets:[{data:pts.map(p=>p[1]),borderColor:c,backgroundColor:c,borderWidth:2.4,pointRadius:pts.map(p=>p[2]?6:4),
+  o.plugins.tooltip.callbacks.label=i=>{const p=pts[i.dataIndex];return p[1]==null?' '+(p[2]||'no figure'):' '+(opt.pre||'')+p[1]+unit+(p[2]?' ('+p[2]+')':'')};if(opt.pre)o.scales.y.ticks.callback=v=>opt.pre+v;
+  const long=pts.length>18;
+  const c=css(colorVar);return {type:'line',data:{labels:pts.map(p=>ym(p[0])),datasets:[{data:pts.map(p=>p[1]),borderColor:c,backgroundColor:c,borderWidth:2.4,pointRadius:pts.map((p,i)=>{const lone=p[1]!=null&&(pts[i-1]||[])[1]==null&&(pts[i+1]||[])[1]==null;return p[2]||lone?(long?4:6):(long?0:4)}),pointHitRadius:8,
     pointStyle:pts.map(p=>p[2]?'rectRot':'circle'),spanGaps:false,tension:0}]},options:o}};
 function applyContext(cx,months,metrics){CX=cx||null;const e=cx&&cx.email,m=cx&&cx.market;
   if(e){setT('emWin',e.window);if(e.read)setT('emRead',e.read);setT('emSrc','Source: '+e.source);
@@ -450,11 +454,12 @@ function applyContext(cx,months,metrics){CX=cx||null;const e=cx&&cx.email,m=cx&&
   const tb2=document.getElementById('emMonths');tb2.innerHTML='';
   Object.keys(months).filter(y=>y<=PAGE&&keys.some(k=>months[y][k]!=null)).sort().reverse().forEach(y=>{const r=months[y],tr=document.createElement('tr');
     const f=k=>r[k]==null?'—':k==='emailReplyH'?(+r[k]).toFixed(1)+' h':unit[k]==='%'?(+r[k]).toFixed(1).replace(/\.0$/,'')+'%':fmt(r[k]);
-    tr.innerHTML='<td>'+FULLM[+y.slice(5,7)-1]+' '+y.slice(0,4)+(y===PAGE&&partial()?' ('+rng()+')':'')+'</td>'+keys.map(k=>'<td class="r">'+f(k)+'</td>').join('');tb2.appendChild(tr)});
+    tr.innerHTML='<td>'+FULLM[+y.slice(5,7)-1]+' '+y.slice(0,4)+(y===PAGE&&partial()?' ('+rng()+')':y==='2025-12'?' (Dec 1–15)':'')+'</td>'+keys.map(k=>'<td class="r">'+f(k)+'</td>').join('');tb2.appendChild(tr)});
   if(!tb2.children.length)tb2.innerHTML='<tr><td colspan="6" style="color:var(--ink-3)">—</td></tr>';
   if(m){if(m.note)setT('mkRead',m.note);
     if(m.airfares){setT('afSrc','Source: '+m.airfares.source);mk.cAir=lineChart(m.airfares.points,'--s1','%',{zero:true})}
-    if(m.sentiment){setT('snSrc','Source: '+m.sentiment.source+' · diamond = preliminary');mk.cSent=lineChart(m.sentiment.points,'--s2','',{min:40})}}
+    if(m.sentiment){setT('snSrc','Source: '+m.sentiment.source+' · diamond = preliminary');mk.cSent=lineChart(m.sentiment.points,'--s2','',{min:40})}
+    if(m.fx){setT('fxSrc','Source: '+m.fx.source);mk.cFx=lineChart(m.fx.points,'--s3','',{min:420,pre:'₡'})}}
 }
 function build(id){const el=document.getElementById(id);if(!el||!mk[id]||!window.Chart)return;const cfg=mk[id]();if(charts[id])charts[id].destroy();if(cfg)charts[id]=new Chart(el,cfg)}
 function buildAll(){Object.keys(mk).forEach(build)}

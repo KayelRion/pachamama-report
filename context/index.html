@@ -254,9 +254,9 @@ footer .label{color:var(--band-ink-2)}
 <div class="body"><div class="wrap">
   <div class="label" style="margin:0 0 10px">The squeeze</div>
   <div class="row">
-    <figure class="c6 rv"><h3>Each dollar buys a third fewer colones<small>Colones per US dollar, annual average</small></h3>
+    <figure class="c6 rv"><h3>Each dollar buys a third fewer colones<small id="fxSub">Colones per US dollar, monthly average since Jan 2022</small></h3>
       <div class="cv"><canvas id="cFx" aria-label="Colones per dollar"></canvas></div>
-      <figcaption>BCCR. 2022 peak ₡697; record low ₡447 (Sep 16, 2026). Forecast ₡450–465 into 2027.</figcaption></figure>
+      <figcaption id="fxCap">BCCR. 2022 peak ₡697 (Jun 21); record low ₡443.34 (Monex close, Nov 30, 2026).</figcaption></figure>
     <figure class="c6 rv"><h3>Record dollars, shrinking colones<small>Costa Rica tourism income, Q2, billions of colones</small></h3>
       <div class="cv"><canvas id="cColon" aria-label="Tourism income in colones"></canvas></div>
       <figcaption>CET. Q2 2026 was the best Q2 since 2019 in dollars, −7.7% in colones. Tourism jobs −20K in two years.</figcaption></figure>
@@ -429,8 +429,11 @@ mk.cProfitLink=()=>{const o=base();o.plugins.tooltip.callbacks.label=i=>' '+i.da
    {label:'Workshop profit',data:profitLink.map(r=>r[2]/ap*100),borderColor:css('--s1'),borderWidth:3,pointRadius:0,pointHoverRadius:5,tension:.4}]},options:o}};
 mk.cBrand=()=>{const o=base();o.plugins.tooltip.callbacks.label=i=>' '+i.dataset.label+': '+fmt(i.raw)+' clicks';o.scales.x.ticks.autoSkip=false;o.scales.x.ticks.callback=function(v){const l=this.getLabelForValue(v);return l.length>14?l.split(' ').reduce((a,w)=>{const L=a[a.length-1];if((L+' '+w).trim().length>14)a.push(w);else a[a.length-1]=(L+' '+w).trim();return a},['']):l};
   return {type:'bar',data:{labels:brand.l,datasets:[bar(css('--base'),brand.a,{label:'2025'}),bar(css('--s2'),brand.b,{label:'2026'})]},options:o}};
-mk.cFx=()=>{const o=base();o.scales.y.beginAtZero=false;o.scales.y.suggestedMin=420;o.scales.y.ticks.callback=v=>'₡'+v;o.plugins.tooltip.callbacks.label=i=>' ₡'+i.raw+' per US$';const s1=css('--s1');
-  return {type:'line',data:{labels:fx.l,datasets:[{data:fx.v,borderColor:s1,backgroundColor:s1+'1f',fill:'start',borderWidth:2.5,pointRadius:4,pointBackgroundColor:s1,pointHoverRadius:7,tension:.25}]},options:o}};
+let FXM=null;   /* monthly colones per dollar from the feed (context.market.fx), Rion 12-15 */
+const FM=['Jan','Feb','Mar','Apr','May','Jun','Jul','Aug','Sep','Oct','Nov','Dec'];
+mk.cFx=()=>{const o=base();o.scales.x.stacked=false;o.scales.y.stacked=false;o.scales.y.beginAtZero=false;o.scales.y.suggestedMin=420;o.scales.y.ticks.callback=v=>'₡'+v;o.plugins.tooltip.callbacks.label=i=>' ₡'+i.raw+' per US$';const s1=css('--s1');
+  const L=FXM?FXM.map(p=>FM[+p[0].slice(5,7)-1]+" '"+p[0].slice(2,4)):fx.l,V=FXM?FXM.map(p=>p[1]):fx.v;
+  return {type:'line',data:{labels:L,datasets:[{data:V,borderColor:s1,backgroundColor:s1+'1f',fill:'start',borderWidth:2.5,pointRadius:FXM?0:4,pointHitRadius:8,pointBackgroundColor:s1,pointHoverRadius:6,tension:.25}]},options:o}};
 mk.cColon=()=>{const o=base();o.scales.y.beginAtZero=false;o.scales.y.suggestedMin=500;o.scales.y.ticks.callback=v=>'₡'+v+'bn';o.plugins.tooltip.callbacks.label=i=>' ₡'+i.raw+' billion';const s2=css('--s2'),s1=css('--s1');
   return {type:'bar',data:{labels:colon.l,datasets:[bar(colon.v.map((v,i)=>i===2?s1:s2),colon.v,{borderSkipped:'start'})]},options:o}};
 mk.cArrivals=()=>{const o=base();o.scales.y.ticks.callback=v=>v+'M';o.plugins.tooltip.callbacks.label=i=>' '+i.raw.toFixed(2)+'M arrivals';return {type:'bar',data:{labels:arrivals.l,datasets:[bar(css('--s2'),arrivals.v)]},options:o}};
@@ -562,7 +565,9 @@ function applyOrganic(o){
 }
 /* v3 (Rion 11-15): one page per month. This is the October page: it only takes October and earlier from the feed. */
 const freeze=f=>f; /* Context page: always the latest feed */
-fetch(FEED,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(f=>{if(f){f=freeze(f);applyFeed(f);applyUsers(f.gaLive)}}).catch(()=>{});
+function applyFx(m){const x=m&&m.fx;if(!x||!x.points||!x.points.length)return;FXM=x.points.filter(p=>p[1]!=null);const a=FXM[0],z=FXM[FXM.length-1];
+  const pk=FXM.reduce((b,p)=>p[1]>b[1]?p:b);setT('fxCap','BCCR, average of daily rates (via OECD/FRED), '+FM[+a[0].slice(5,7)-1]+' '+a[0].slice(0,4)+' – '+FM[+z[0].slice(5,7)-1]+' '+z[0].slice(0,4)+'. Monthly peak ₡'+Math.round(pk[1])+' ('+FM[+pk[0].slice(5,7)-1]+' '+pk[0].slice(0,4)+'), latest ₡'+Math.round(z[1])+(x.latest?'; '+x.latest.label+': ₡'+x.latest.value:'')+'.');build('cFx')}
+fetch(FEED,{cache:'no-store'}).then(r=>r.ok?r.json():null).then(f=>{if(f){f=freeze(f);applyFeed(f);applyUsers(f.gaLive);applyFx(f.context&&f.context.market)}}).catch(()=>{});
 const rd=()=>{clearTimeout(rd.t);rd.t=setTimeout(()=>window.Chart&&buildAll(),60)};
 const mq=window.matchMedia('(prefers-color-scheme: dark)');mq.addEventListener&&mq.addEventListener('change',rd);
 new MutationObserver(rd).observe(document.documentElement,{attributes:true,attributeFilter:['data-theme']});
