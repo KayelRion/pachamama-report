@@ -598,14 +598,14 @@ fetch('/context/news.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
 <script>
 /* Residents + special skilled workers, movement by season (Rion 12-25). TOTALS ONLY, never names: this page has no login.
    Source: "Movement" tab of the Residents and Skilled Workers sheet. At each refresh copy its two tables here and set asOf.
-   Row/column order: Joined, Skilled worker, Resident, Visitor or volunteer, Left, No record. */
+   Row/column order: Joined, Skilled worker, Resident, Volunteer (guest), Left (includes people back only as visitors, Rion 12-25), No record. */
 (function(){
 const MOVE={asOf:'Dec 25, 2026',seasons:['2024-25','2025-26','2026-27'],steps:[
-  {skilled:{skilled:28,resident:13,guest:3,left:9,none:0},resident:{skilled:0,resident:52,guest:7,left:34,none:0},joined:{skilled:2,resident:6}},
-  {skilled:{skilled:17,resident:3,guest:0,left:10,none:0},resident:{skilled:0,resident:52,guest:1,left:18,none:0},joined:{skilled:1,resident:1}}]};
+  {skilled:{skilled:28,resident:13,guest:1,left:11,none:0},resident:{skilled:0,resident:52,guest:0,left:41,none:0},joined:{skilled:2,resident:6}},
+  {skilled:{skilled:17,resident:3,guest:0,left:10,none:0},resident:{skilled:0,resident:52,guest:0,left:19,none:0},joined:{skilled:1,resident:1}}]};
 const ORDER=['joined','skilled','resident','guest','left','none'];
-const NAME={joined:'Joined or came back',skilled:'Skilled worker',resident:'Resident',guest:'Visitor or volunteer',left:'Left',none:'No record'};
-const SHORT={joined:'Joined',skilled:'Skilled',resident:'Resident',guest:'Guest or vol.',left:'Left',none:'No record'};
+const NAME={joined:'Joined or came back',skilled:'Skilled worker',resident:'Resident',guest:'Volunteer',left:'Left',none:'No record'};
+const SHORT={joined:'Joined',skilled:'Skilled',resident:'Resident',guest:'Volunteer',left:'Left',none:'No record'};
 const HUE={joined:'var(--gold)',skilled:'var(--s2)',resident:'var(--s1)',guest:'var(--s3)',left:'var(--base)',none:'var(--ink-3)'};
 const links=[];MOVE.steps.forEach((st,k)=>ORDER.forEach(f=>ORDER.forEach(t=>{const v=st[f]&&st[f][t];if(v)links.push({k,f,t,v})})));
 const sum=l=>l.reduce((a,x)=>a+x.v,0);
@@ -614,7 +614,7 @@ const size=cols.map(ns=>ns.filter(x=>x.n==='skilled'||x.n==='resident').reduce((
 const tot=(k,t)=>sum(links.filter(l=>l.k===k&&l.t===t)),inn=k=>sum(links.filter(l=>l.k===k&&l.f==='joined'));
 const title='Residents and skilled workers: '+size[0]+', then '+size[1]+', now '+size[2];
 document.getElementById('moveTitle').textContent=title;
-document.getElementById('moveCap').textContent='Retreat Guru registrations with known corrections; each person counted once per season. '+(tot(0,'left')+tot(1,'left'))+' people left over the two seasons and '+(inn(0)+inn(1))+' joined or came back. '+MOVE.seasons[2]+' is only up to '+MOVE.asOf+'.';
+document.getElementById('moveCap').textContent='Retreat Guru registrations with known corrections; each person counted once per season. '+(tot(0,'left')+tot(1,'left'))+' people left over the two seasons and '+(inn(0)+inn(1))+' joined or came back. Left includes people who came back only as visitors. '+MOVE.seasons[2]+' is only up to '+MOVE.asOf+'.';
 const box=document.getElementById('moveChart');
 function draw(){
   const W=Math.max(280,Math.round(box.clientWidth||900)),sm=W<620,H=sm?440:420,y0=34,gap=24,bar=sm?8:14,tail=sm?92:170,fs=sm?11:13;
