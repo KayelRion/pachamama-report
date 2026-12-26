@@ -300,6 +300,9 @@ footer .label{color:var(--band-ink-2)}
       <div class="cv"><canvas id="cProfit" aria-label="Program profit by season"></canvas></div>
       <figcaption>Workshop and ceremony income sheets, PachaMama share. 2024-25: $339K. 2025-26: $236K. Margin per guest held; volume fell.</figcaption></figure>
   </div>
+  <figure class="rv" id="moveFig"><h3><span id="moveTitle">Residents and skilled workers</span><small>How people moved between groups, season to season</small></h3>
+    <div id="moveChart"></div>
+    <figcaption id="moveCap"></figcaption></figure>
   <figure class="rv"><h3>Organic search lost four of every five visits<small>Website visits per month, May 2023 → Oct 2026</small></h3>
     <div class="legend"><span><i class="ln" style="background:var(--s3)"></i>Organic search</span><span><i class="ln" style="background:var(--s2)"></i>Direct (engaged)</span></div>
     <div class="cv t"><canvas id="cOrganic" aria-label="Organic and direct visits per month"></canvas></div>
@@ -590,6 +593,41 @@ fetch('/context/news.json',{cache:'no-store'}).then(r=>r.json()).then(j=>{
   flt.innerHTML=tags.map(t=>'<button type="button" data-t="'+esc(t)+'">'+esc(t)+'</button>').join('');
   flt.addEventListener('click',e=>{const b=e.target.closest('button');if(b){tag=b.dataset.t;draw()}});draw();
 }).catch(()=>{list.innerHTML='<p>The news feed could not load.</p>'});
+})();
+</script>
+<script>
+/* Residents + special skilled workers, movement by season (Rion 12-25). TOTALS ONLY, never names: this page has no login.
+   Source: "Movement" tab of the Residents and Skilled Workers sheet. At each refresh copy its two tables here and set asOf.
+   Row/column order: Joined, Skilled worker, Resident, Volunteer (guest), Left (includes people back only as visitors, Rion 12-25), No record. */
+(function(){
+const MOVE={asOf:'Dec 25, 2026',seasons:['2024-25','2025-26','2026-27'],steps:[
+  {skilled:{skilled:28,resident:13,guest:1,left:11,none:0},resident:{skilled:0,resident:52,guest:0,left:41,none:0},joined:{skilled:2,resident:6}},
+  {skilled:{skilled:17,resident:3,guest:0,left:10,none:0},resident:{skilled:0,resident:52,guest:0,left:19,none:0},joined:{skilled:1,resident:1}}]};
+const ORDER=['joined','skilled','resident','guest','left','none'];
+const NAME={joined:'Joined or came back',skilled:'Skilled worker',resident:'Resident',guest:'Volunteer',left:'Left',none:'No record'};
+const SHORT={joined:'Joined',skilled:'Skilled',resident:'Resident',guest:'Volunteer',left:'Left',none:'No record'};
+const HUE={joined:'var(--gold)',skilled:'var(--s2)',resident:'var(--s1)',guest:'var(--s3)',left:'var(--base)',none:'var(--ink-3)'};
+const links=[];MOVE.steps.forEach((st,k)=>ORDER.forEach(f=>ORDER.forEach(t=>{const v=st[f]&&st[f][t];if(v)links.push({k,f,t,v})})));
+const sum=l=>l.reduce((a,x)=>a+x.v,0);
+const cols=[0,1,2].map(c=>ORDER.map(n=>({n,c,v:Math.max(sum(links.filter(l=>l.k===c-1&&l.t===n)),sum(links.filter(l=>l.k===c&&l.f===n)))})).filter(x=>x.v));
+const size=cols.map(ns=>ns.filter(x=>x.n==='skilled'||x.n==='resident').reduce((a,x)=>a+x.v,0));
+const tot=(k,t)=>sum(links.filter(l=>l.k===k&&l.t===t)),inn=k=>sum(links.filter(l=>l.k===k&&l.f==='joined'));
+const title='Residents and skilled workers: '+size[0]+', then '+size[1]+', now '+size[2];
+document.getElementById('moveTitle').textContent=title;
+document.getElementById('moveCap').textContent='Retreat Guru registrations with known corrections; each person counted once per season. '+(tot(0,'left')+tot(1,'left'))+' people left over the two seasons and '+(inn(0)+inn(1))+' joined or came back. Left includes people who came back only as visitors. '+MOVE.seasons[2]+' is only up to '+MOVE.asOf+'.';
+const box=document.getElementById('moveChart');
+function draw(){
+  const W=Math.max(280,Math.round(box.clientWidth||900)),sm=W<620,H=sm?440:420,y0=34,gap=24,bar=sm?8:14,tail=sm?92:170,fs=sm?11:13;
+  const unit=Math.min(...cols.map(ns=>(H-y0-12-gap*(ns.length-1))/ns.reduce((a,x)=>a+x.v,0)));
+  const X=c=>c*(W-tail)/2,at={};
+  cols.forEach(ns=>{let y=y0;ns.forEach(x=>{at[x.c+x.n]={y,o:y,i:y,h:x.v*unit};y+=x.v*unit+gap})});
+  const flows=links.map(l=>{const a=at[l.k+l.f],b=at[(l.k+1)+l.t],h=l.v*unit,x1=X(l.k)+bar,x2=X(l.k+1),m=(x1+x2)/2,p=a.o,q=b.i;a.o+=h;b.i+=h;
+    return '<path d="M'+x1+' '+p+'C'+m+' '+p+' '+m+' '+q+' '+x2+' '+q+'V'+(q+h)+'C'+m+' '+(q+h)+' '+m+' '+(p+h)+' '+x1+' '+(p+h)+'z" fill="'+HUE[l.t]+'" fill-opacity=".28"><title>'+NAME[l.f]+' → '+NAME[l.t]+': '+l.v+'</title></path>'}).join('');
+  const nodes=cols.flat().map(x=>{const n=at[x.c+x.n];return '<rect x="'+X(x.c)+'" y="'+n.y+'" width="'+bar+'" height="'+Math.max(2,n.h)+'" rx="2" fill="'+HUE[x.n]+'"/><text x="'+(X(x.c)+bar+6)+'" y="'+(n.y+n.h/2+4)+'" fill="var(--ink)" stroke="var(--surface)" stroke-width="3" stroke-opacity=".7" paint-order="stroke">'+(sm?SHORT:NAME)[x.n]+' <tspan font-weight="600">'+x.v+'</tspan></text>'}).join('');
+  box.innerHTML='<svg viewBox="0 0 '+W+' '+H+'" width="100%" style="display:block" role="img" aria-label="'+title+'" font-family="Inter,system-ui,sans-serif" font-size="'+fs+'">'+
+    MOVE.seasons.map((t,c)=>'<text x="'+X(c)+'" y="14" fill="var(--ink-3)" font-size="12">'+t+(c===2&&!sm?' (to '+MOVE.asOf.split(',')[0]+')':'')+'</text>').join('')+flows+nodes+'</svg>';
+}
+draw();let t;addEventListener('resize',()=>{clearTimeout(t);t=setTimeout(draw,80)});
 })();
 </script>
 </body></html>
